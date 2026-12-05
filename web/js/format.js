@@ -39,6 +39,23 @@ export function fromLocalInput(value) {
   return d.getTime();
 }
 
+// The short names of the days of the week, Sunday first, as repeat rules
+// number them: ['Sun', 'Mon', ...].
+const weekdayName = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
+export const WEEKDAYS = Array.from({ length: 7 }, (_, i) => weekdayName.format(new Date(2023, 0, 1 + i))); // 1 Jan 2023 was a Sunday
+
+const UNIT = { day: ['Daily', 'day'], week: ['Weekly', 'week'], month: ['Monthly', 'month'], year: ['Yearly', 'year'] };
+
+// A repeat rule (store-js repeat.js) as text: 'Daily', 'Weekdays',
+// 'Every 2 weeks', 'Weekly on Mon, Thu', 'Every 3 months'.
+export function formatRepeat(rule) {
+  const { every, interval, weekdays } = rule;
+  if (every === 'week' && interval === 1 && weekdays?.join() === '1,2,3,4,5') return 'Weekdays';
+  const [often, unit] = UNIT[every];
+  const base = interval === 1 ? often : `Every ${interval} ${unit}s`;
+  return weekdays ? `${base} on ${weekdays.map((d) => WEEKDAYS[d]).join(', ')}` : base;
+}
+
 // e.g. 'Thursday, November 19'
 export function formatLongDate(date) {
   return longDay.format(toJsDate(date));

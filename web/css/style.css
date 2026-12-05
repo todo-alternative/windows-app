@@ -158,6 +158,9 @@ a { color: inherit; text-decoration: none; }
 .task-meta > span + span::before { content: "•"; margin: 0 0.4rem; }
 .task-meta .icon { width: 0.9rem; height: 0.9rem; }
 .task-meta .overdue, .overdue #d-due-label { color: var(--danger); }
+/* The repeat mark sits beside the due date, as part of it. */
+.task-meta > span + span.repeats::before { content: none; }
+.task-meta > span + span.repeats { margin-left: 0.3rem; }
 
 .check, .star { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; color: var(--muted); }
 .check .icon { width: 1.6rem; height: 1.6rem; }
@@ -246,6 +249,19 @@ button.row-btn:hover, label.row-btn:hover { background: var(--hover); }
 .chips button:hover { background: var(--hover); color: var(--text); }
 .card-note { margin: 0; padding: 0 1rem 0.8rem 3.5rem; color: var(--muted); font-size: 0.85rem; }
 .row-btn.passed { color: var(--muted); }
+.repeat-custom { padding: 0 1rem 0.8rem 3.5rem; }
+.repeat-every { display: flex; align-items: center; gap: 0.5rem; }
+.repeat-every input { width: 4.5rem; height: 2.25rem; padding: 0 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.card .repeat-every select { flex: none; width: auto; }
+.repeat-days { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.repeat-days[hidden] { display: none; }
+.repeat-days button { min-width: 2.6rem; padding: 0.25rem 0.4rem; border: 1px solid var(--border); border-radius: 1rem; font-size: 0.85rem; color: var(--muted); }
+.repeat-days button:hover { background: var(--hover); }
+.repeat-days button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.repeat-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.7rem; }
+.repeat-actions .btn { padding: 0.35rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); }
+.repeat-actions .btn:hover { background: var(--hover); }
+.repeat-actions .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
 .card select { flex: 1; min-width: 0; height: 2.25rem; padding: 0 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .note { display: block; width: 100%; min-height: 7rem; padding: 0.9rem 1rem; resize: none; overflow: hidden; background: none; border: 0; border-radius: var(--radius); }
 
