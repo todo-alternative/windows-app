@@ -11,12 +11,35 @@
 // never edit web/.
 import { cp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 export const webApp = resolve(process.env.WEB_APP_DIR || join(root, '..', 'web-app'));
 const target = join(root, 'web');
+
+// Why a copy might not match what others will get from the source repository:
+// changes there to the copied paths that are not committed, or commits not
+// pushed. Copying them is allowed (while working on both at once), but the
+// copy then holds what only this machine has.
+function unshared(repo, paths) {
+  const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trimEnd();
+  const out = [];
+  try {
+    const dirty = git('status', '--porcelain', '--', ...paths);
+    if (dirty) out.push(`uncommitted changes:\n${dirty.replace(/^/gm, '    ')}`);
+  } catch {
+    return out; // not a git repository
+  }
+  try {
+    const ahead = Number(git('rev-list', '--count', '@{upstream}..HEAD'));
+    if (ahead) out.push(`${ahead} commit${ahead === 1 ? '' : 's'} not pushed`);
+  } catch {
+    // no upstream branch
+  }
+  return out;
+}
 
 // The top-level files and directories web-app deploys.
 async function deployed() {
@@ -64,8 +87,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (diff.length) console.error(`web/ is out of date:\n  ${diff.join('\n  ')}\nRun: npm run vendor`);
     process.exit(diff.length ? 1 : 0);
   }
+  const entries = await deployed();
+  for (const w of unshared(webApp, entries)) console.warn(`warning: web-app has ${w}`);
   await rm(target, { recursive: true, force: true });
-  for (const entry of await deployed()) {
+  for (const entry of entries) {
     if (existsSync(join(webApp, entry))) await cp(join(webApp, entry), join(target, entry), { recursive: true });
   }
   console.log(`web/ updated from ${webApp} (${diff.length} file${diff.length === 1 ? '' : 's'} changed)`);
