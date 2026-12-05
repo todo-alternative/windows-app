@@ -1,1 +1,143 @@
-# windows-app
+# todo-alternative: Windows app
+
+The Windows app: a small native program, in C++ on Win32, that shows the
+[web app](../web-app) in a WebView2 window and adds what a browser cannot do,
+chiefly reminders delivered as Windows notifications. It has no port of the
+store or sync code: the web app's own JavaScript runs in it. Why it is built
+this way is [decision 23](../overview/docs/decisions.md); start with the
+[overview](../overview) for how the system fits together.
+
+## What it does
+
+- Shows the web app, served to the WebView from files on disk at
+  `https://app.todoalternative.com/` (see below). Nothing is fetched from the
+  network except by sync, which goes straight to the user's bucket as it does
+  in a browser, so the bucket needs the same CORS settings as for the web app.
+- **Reminders** become Windows notifications, with **Complete** and **Snooze 1
+  hour**, by the rules of decision 21 and formats section 5.6, which are the
+  Android app's too: a reminder is shown when its time comes; one that came
+  while the computer was off or asleep, or that arrived by sync after its
+  time, is shown late, up to a day late; and a notification is taken down
+  when its task is completed, deleted or given another time, here or on
+  another device once that has synced. The task's details say whether this
+  computer will notify, and say so if Windows has notifications from the app
+  turned off.
+- **Stays running in the notification area** when its window is closed, so
+  that it keeps syncing and reminders set on other devices still come. It
+  says so the first time. **Quit** is in the menu of its icon there, which
+  also has **Start when I sign in** (it then starts without showing its
+  window; Task Manager's Startup apps lists it too).
+- Behaves as a desktop app: one copy at a time (starting it again shows the
+  window), a remembered window position, a title bar that follows Windows'
+  light or dark setting, links opening in the user's browser, and none of a
+  browser's own keys (F5, Ctrl+P) or menu items (Back, Print, Inspect).
+
+Not yet: an installer, code signing, or the shell keeping the sync keys in
+Windows' own key storage (decision 23 lists these).
+
+## Building
+
+It is built with clang for Windows ([llvm-mingw](https://github.com/mstorsjo/llvm-mingw)),
+from Linux or WSL. Nothing needs installing beyond a shell, `curl`, `unzip`
+and `xz`:
+
+```sh
+./tools/get-deps.sh   # once: the WebView2 SDK and the compiler, into .deps/
+./build.sh            # build/TodoAlternative.exe
+```
+
+`build/` is then the whole app: `TodoAlternative.exe`, `WebView2Loader.dll`
+(Microsoft's, from the SDK, meant to be shipped with apps) and `web/`. Copy
+the folder anywhere on a Windows machine and run the program. From WSL, copy
+it under `/mnt/c/` first. The versions of the SDK and the compiler are fixed
+in `tools/get-deps.sh`, with each download's checksum.
+
+The program needs the WebView2 Runtime, which is part of Windows 11 and comes
+with Windows 10's updates; if it is missing, the program says so and offers
+the download page.
+
+CI (`.github/workflows/ci.yml`) runs the tests, builds the app and keeps the
+built folder as an artifact of the run.
+
+## Tests
+
+```sh
+npm test    # nothing to install
+```
+
+- The shell's portable C++ (the JSON reader and the reminder rules), compiled
+  with this machine's `c++` and run (`test/native_test.cpp`).
+- That `web/` matches the web app (skipped if `web-app` is not checked out
+  next to this repository).
+
+The page's side of the messages is tested in web-app (`e2e/shell.spec.mjs`),
+with a stand-in for the shell.
+
+Not automated yet: the program itself on Windows. Run that way by hand in
+December 2026 (Windows 11), it loaded the web app from disk with the secure
+context it needs; showed a reminder at its time and took it down when the task
+was completed; did not show one typed in for a time already past; closed to
+the notification area; showed the one copy when started again; and took
+Complete and open from a notification both while running and when Windows had
+to start it (driven through the toast activator as Windows does). Not yet
+tried by hand: the tray menu, Quit, sign-in start, sleep, many hours in the
+background, a second monitor at another scale, Windows 10. Whether the web
+app's Playwright tests can drive the shell is still to be tried (decision 23).
+
+Trying the program by hand from WSL: the page can be inspected with
+`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222` set on
+the Windows side, or with `--devtools`, which allows F12.
+
+## The web app's files
+
+`web/` is a committed copy of the web app: the files it deploys (those its
+`.dockerignore` lets into its container). Do not edit it:
+
+```sh
+npm run vendor    # refresh web/ from ../web-app
+```
+
+Run that after the web app changes, then build. `npm test` fails if the copy
+is out of date. Then if the web app's icon changed, `tools/make-icon.sh`
+makes `res/app.ico` from it (with ImageMagick).
+
+The page learns of the shell through one module, `web-app/js/shell.js`, which
+does nothing in a browser. It lists the messages the two pass; there are no
+others.
+
+## Where things are kept
+
+| | |
+| --- | --- |
+| The user's tasks and sync set-up | The WebView's storage (IndexedDB) for `https://app.todoalternative.com`, in `%LOCALAPPDATA%\Todo Alternative\` |
+| Window position, the reminders' "shown through" time | `HKCU\Software\Todo Alternative` |
+| The app's name and icon for notifications, and its toast activator | `HKCU\Software\Classes\AppUserModelId\com.todoalternative.app` and `HKCU\Software\Classes\CLSID\{BB2F3041-C107-4CA4-BA9C-86A2913DF6CC}`, written at every start |
+| Start when I sign in | a `Todo Alternative` value in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` |
+
+`TodoAlternative.exe --unregister` removes the registry entries. It leaves
+the tasks, as removing the app must not remove them without asking (decision
+23).
+
+**Never change** the host name `app.todoalternative.com`, the app id
+`com.todoalternative.app` or the activator's class id. The browser keeps the
+tasks by origin, so a new host name would start every user with none, and
+Windows keeps notifications and their settings under the app id. The host
+name follows WebView2's advice for such names: a subdomain reserved for the
+app, of a domain the project owns (decision 15), never used for a real site;
+not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
+
+## Layout
+
+| | |
+| --- | --- |
+| `src/main.cpp` | The program: the window, the notification area icon, the WebView, and the messages to and from the page |
+| `src/reminders.cpp` | Which reminders to show and when: portable, and tested |
+| `src/notify.cpp` | Windows notifications (WinRT, called from plain C++), the app's registration, and the toast activator |
+| `src/settings.cpp` | What the shell keeps in the registry |
+| `src/json.cpp` | Enough JSON for the page's messages: portable, and tested |
+| `src/com.h`, `src/util.h` | Small helpers: WebView2 callbacks, strings, time |
+| `src/compat/` | A header the Windows SDK spells differently from llvm-mingw |
+| `res/` | The icon, the manifest (per-monitor DPI, UTF-8, present-day controls) and version information |
+| `web/` | The copy of the web app. Do not edit; see above |
+| `tools/` | Downloading the SDK and compiler, copying the web app, making the icon |
+| `test/` | `npm test` |

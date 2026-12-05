@@ -1,0 +1,10 @@
+{
+  "name": "@todo-alternative/windows-app",
+  "private": true,
+  "type": "module",
+  "description": "The Windows app: a native shell around the web app",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "vendor": "node tools/vendor.mjs"
+  }
+}

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The Windows app is cross-compiled on Linux (build.sh), so one Linux job
+# tests and builds it. The check that web/ matches the web app is skipped
+# here, because web-app is not checked out.
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          package-manager-cache: false
+      - run: npm test
+      - uses: actions/cache@v6
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('tools/get-deps.sh') }}
+      - run: ./tools/get-deps.sh
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TodoAlternative-windows-x64
+          path: |
+            build/TodoAlternative.exe
+            build/WebView2Loader.dll
+            build/web/

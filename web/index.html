@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Todo Alternative</title>
+  <meta name="description" content="A personal task manager that keeps your tasks on your own device.">
+  <meta name="theme-color" content="#e9edf4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@todo-alternative/store": "./vendor/store-js/index.js",
+        "@todo-alternative/sync-s3": "./vendor/sync-s3-js/index.js"
+      }
+    }
+  </script>
+</head>
+<body data-pane="nav">
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Lists">
+      <div class="sidebar-head">
+        <span class="brand">Todo Alternative</span>
+        <a id="nav-search" class="icon-btn" href="#/search" title="Search" aria-label="Search"><span data-icon="search"></span></a>
+        <button id="btn-settings" class="icon-btn" title="Your data" aria-label="Your data"><span data-icon="more"></span></button>
+      </div>
+      <div class="sidebar-scroll">
+        <ul id="smart-lists" class="nav-list"></ul>
+        <hr>
+        <ul id="user-lists" class="nav-list"></ul>
+      </div>
+      <button id="btn-new-list" class="new-list"><span data-icon="plus"></span>New list</button>
+    </nav>
+
+    <main class="main">
+      <header class="main-head">
+        <a class="icon-btn back" href="#/" title="Lists" aria-label="Back to lists"><span data-icon="back"></span></a>
+        <div class="titles">
+          <input id="view-title" class="view-title" aria-label="List name" maxlength="200" autocomplete="off">
+          <input id="search-input" class="view-title" type="search" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off" hidden>
+          <div id="view-subtitle" class="view-subtitle"></div>
+        </div>
+        <a id="btn-suggestions" class="icon-btn" href="#/v/myday/suggestions" title="Suggestions" aria-label="Suggestions" aria-controls="suggestions" hidden><span data-icon="bulb"></span></a>
+        <button id="btn-delete-list" class="icon-btn" title="Delete list" aria-label="Delete list" hidden><span data-icon="trash"></span></button>
+      </header>
+      <div class="main-scroll">
+        <ul id="tasks" class="tasks"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+      <a id="suggest-prompt" class="suggest-prompt" href="#/v/myday/suggestions" hidden><span data-icon="bulb"></span>Suggestions</a>
+      <form id="add-task" class="add-task" autocomplete="off">
+        <span data-icon="plus"></span>
+        <input id="new-task" placeholder="Add a task" aria-label="Add a task" maxlength="500" enterkeyhint="done">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+    </main>
+
+    <a id="sheet-backdrop" class="sheet-backdrop" href="#/v/myday" tabindex="-1" aria-hidden="true"></a>
+    <aside id="suggestions" class="suggestions" aria-labelledby="suggestions-title" hidden>
+      <header class="suggestions-head">
+        <h2 id="suggestions-title">Suggestions</h2>
+        <a id="s-close" class="icon-btn" href="#/v/myday" title="Close" aria-label="Close suggestions"><span data-icon="close"></span></a>
+      </header>
+      <div class="suggestions-scroll">
+        <ul id="s-list" class="tasks"></ul>
+        <p id="s-empty" class="empty" hidden>Nothing to suggest right now. Tasks left over from yesterday's My Day, tasks with a due date and tasks added in the last week show up here.</p>
+      </div>
+    </aside>
+
+    <aside id="detail" class="detail" aria-label="Task details" hidden>
+      <header class="detail-head">
+        <a id="d-close" class="icon-btn" href="#/" title="Close" aria-label="Close task details"><span data-icon="back"></span></a>
+        <span id="d-list-name" class="detail-list-name"></span>
+      </header>
+      <div class="detail-scroll">
+        <section class="detail-main">
+          <div class="detail-title-row">
+            <button id="d-check" class="check" role="checkbox" aria-checked="false"></button>
+            <textarea id="d-title" class="detail-title" rows="1" aria-label="Task title" maxlength="500"></textarea>
+            <button id="d-star" class="star" aria-pressed="false"></button>
+          </div>
+          <ul id="d-steps" class="steps"></ul>
+          <form id="d-add-step" class="add-step" autocomplete="off">
+            <span data-icon="plus"></span>
+            <input id="d-new-step" placeholder="Add step" aria-label="Add step" maxlength="500" enterkeyhint="done">
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-row">
+            <button id="d-myday" class="row-btn" aria-pressed="false"><span data-icon="sun"></span><span id="d-myday-label">Add to My Day</span></button>
+            <button id="d-myday-clear" class="icon-btn small" title="Remove from My Day" aria-label="Remove from My Day" hidden><span data-icon="close"></span></button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-row">
+            <label class="row-btn" id="d-remind-row"><span data-icon="bell"></span><span id="d-remind-label">Remind me</span>
+              <input id="d-remind" type="datetime-local" aria-label="Reminder">
+            </label>
+            <button id="d-remind-clear" class="icon-btn small" title="Remove reminder" aria-label="Remove reminder" hidden><span data-icon="close"></span></button>
+          </div>
+          <div class="chips" id="d-remind-chips">
+            <button type="button" data-when="later">Later today</button>
+            <button type="button" data-when="tomorrow">Tomorrow</button>
+            <button type="button" data-when="week">Next week</button>
+          </div>
+          <p class="card-note" id="d-remind-note">The phone apps notify you of reminders. This browser shows them, but will not notify you.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-row">
+            <label class="row-btn" id="d-due-row"><span data-icon="calendar"></span><span id="d-due-label">Add due date</span>
+              <input id="d-due" type="date" aria-label="Due date">
+            </label>
+            <button id="d-due-clear" class="icon-btn small" title="Remove due date" aria-label="Remove due date" hidden><span data-icon="close"></span></button>
+          </div>
+          <div class="chips" id="d-due-chips">
+            <button type="button" data-days="0">Today</button>
+            <button type="button" data-days="1">Tomorrow</button>
+            <button type="button" data-days="7">Next week</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <label class="card-row"><span class="row-btn as-label"><span data-icon="list"></span>List</span>
+            <select id="d-list" aria-label="Move to list"></select>
+          </label>
+        </section>
+
+        <section class="card">
+          <textarea id="d-note" class="note" placeholder="Add note" aria-label="Note" rows="4"></textarea>
+        </section>
+      </div>
+      <footer class="detail-foot">
+        <span id="d-created"></span>
+        <button id="d-delete" class="icon-btn" title="Delete task" aria-label="Delete task"><span data-icon="trash"></span></button>
+      </footer>
+    </aside>
+  </div>
+
+  <dialog id="settings" class="dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Your data</h2>
+    <p>Your tasks are stored in this browser, on this device.</p>
+    <p id="storage-status" class="hint"></p>
+
+    <h3>Sync between devices</h3>
+    <div id="sync-off">
+      <p>Keep your tasks the same on all your devices, through storage that you choose: Amazon S3, or anything compatible with it. Tasks are encrypted on your device before they are sent, so whoever runs the storage cannot read them.</p>
+      <p id="sync-notice" class="error" role="status"></p>
+      <div class="dialog-actions">
+        <button id="btn-sync-setup">Set up sync…</button>
+        <button id="btn-sync-join">I have a setup code…</button>
+        <button id="btn-sync-recover">I have a recovery kit…</button>
+      </div>
+    </div>
+
+    <form id="sync-setup" class="fields" autocomplete="off" hidden>
+      <label>Storage address<input name="endpoint" type="url" placeholder="https://s3.us-east-1.amazonaws.com" required></label>
+      <label>Region<input name="region" placeholder="us-east-1"></label>
+      <label>Bucket<input name="bucket" required></label>
+      <label>Folder in the bucket (optional)<input name="prefix" placeholder="todo"></label>
+      <label>Access key<input name="accessKeyId" required></label>
+      <label>Secret key<input name="secretAccessKey" type="password" required></label>
+      <label class="check-row"><input name="virtual" type="checkbox"> Put the bucket name in the host name (some Amazon regions need this)</label>
+      <label>A name for this device<input name="name" required maxlength="60"></label>
+      <p class="hint">The bucket has to accept requests from this site: allow this site's address in the bucket's CORS settings, for GET, PUT and DELETE.</p>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit">Start syncing</button>
+        <button type="button" data-cancel>Cancel</button>
+      </div>
+    </form>
+
+    <form id="sync-join" class="fields" autocomplete="off" hidden>
+      <label>Setup code from a device that is already syncing<textarea name="code" rows="4" required spellcheck="false"></textarea></label>
+      <label>A name for this device<input name="name" required maxlength="60"></label>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit">Join</button>
+        <button type="button" data-cancel>Cancel</button>
+      </div>
+    </form>
+
+    <form id="sync-recover" class="fields" autocomplete="off" hidden>
+      <p>Your recovery kit gets you back to your synced tasks on a new device, and lets you choose which of your other devices keep syncing.</p>
+      <label>Recovery kit<textarea name="kit" rows="4" required spellcheck="false"></textarea></label>
+      <label>A name for this device<input name="name" required maxlength="60"></label>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit">Continue</button>
+        <button type="button" data-cancel>Cancel</button>
+      </div>
+    </form>
+
+    <div id="sync-kit" hidden>
+      <p><strong>Save your recovery kit.</strong> It is the only way to remove a lost or stolen device, and the only way back to your synced tasks if you lose every device. It is not kept on this device and will not be shown again.</p>
+      <textarea id="sync-kit-text" rows="5" readonly spellcheck="false" aria-label="Recovery kit"></textarea>
+      <div class="dialog-actions">
+        <button id="btn-kit-copy">Copy</button>
+        <button id="btn-kit-download">Save as a file</button>
+      </div>
+      <p class="hint">Keep it in a password manager, or somewhere else that is safe and not on this device. Anyone who has it can read and take over your synced tasks.</p>
+      <label class="check-row"><input id="sync-kit-saved" type="checkbox"> I have saved my recovery kit</label>
+      <div class="dialog-actions"><button id="btn-kit-done" disabled>Done</button></div>
+    </div>
+
+    <div id="sync-on" hidden>
+      <p id="sync-status" role="status"></p>
+      <p id="sync-where" class="hint"></p>
+      <p id="sync-old-key" class="error" role="status"></p>
+      <div class="dialog-actions">
+        <button id="btn-sync-now">Sync now</button>
+        <button id="btn-sync-code">Add another device…</button>
+        <button id="btn-sync-devices">Devices…</button>
+        <button id="btn-sync-key">Change storage key…</button>
+        <button id="btn-sync-rejoin" hidden>Use a new setup code…</button>
+        <button id="btn-sync-stop">Stop syncing on this device</button>
+      </div>
+      <div id="sync-code-box" hidden>
+        <p>On the other device, open this app, choose “I have a setup code”, and paste this:</p>
+        <textarea id="sync-code" rows="4" readonly spellcheck="false" aria-label="Setup code"></textarea>
+        <div class="dialog-actions"><button id="btn-sync-copy">Copy</button></div>
+        <p>Or, in the Android app, choose “Scan QR code” there and point the phone’s camera at this:</p>
+        <div id="sync-qr" class="qr" role="img" aria-label="The setup code as a QR code"></div>
+        <p class="hint">This code is for one device. Until it has been used, treat it like a password: anyone who has it can read and change your tasks.</p>
+      </div>
+    </div>
+
+    <div id="sync-out" hidden>
+      <p id="sync-out-why" class="error" role="status"></p>
+      <p>Your tasks are still here. To sync this device again, add it from a device that is syncing: there, choose “Add another device”, and paste the setup code here.</p>
+      <div class="dialog-actions">
+        <button id="btn-out-join">I have a new setup code…</button>
+        <button id="btn-out-stop">Stop syncing on this device</button>
+      </div>
+    </div>
+
+    <div id="sync-devices" hidden>
+      <p>The devices that sync your tasks:</p>
+      <ul id="sync-device-list" class="device-list"></ul>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="btn-devices-remove">Remove a device…</button>
+        <button type="button" data-back>Back</button>
+      </div>
+    </div>
+
+    <form id="sync-ask" class="fields" autocomplete="off" hidden>
+      <p id="sync-ask-why"></p>
+      <label>Recovery kit<textarea name="kit" rows="4" required spellcheck="false"></textarea></label>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit">Continue</button>
+        <button type="button" data-back>Cancel</button>
+      </div>
+    </form>
+
+    <form id="sync-keep" class="fields" hidden>
+      <p id="sync-keep-why"></p>
+      <ul id="sync-keep-list" class="device-list"></ul>
+      <p class="hint">A device that is not ticked stops syncing and gets nothing more. It keeps the tasks it already has. A device added by one that is not ticked cannot be kept either, and is added again afterwards with a new setup code.</p>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit" id="btn-keep-go">Continue</button>
+        <button type="button" data-back>Cancel</button>
+      </div>
+    </form>
+
+    <div id="sync-done" hidden>
+      <p id="sync-done-what" role="status"></p>
+      <p id="sync-done-next"></p>
+      <div class="dialog-actions">
+        <button id="btn-done-key">Change the storage key now…</button>
+        <button type="button" data-back>Later</button>
+      </div>
+    </div>
+
+    <form id="sync-key" class="fields" autocomplete="off" hidden>
+      <p>After removing a device, make a new access key for the bucket at your storage provider and enter it here. Your other devices pick it up when they next sync. Once they have, delete the old key at the provider: until then the removed device can still reach the bucket.</p>
+      <label>New access key<input name="accessKeyId" required></label>
+      <label>New secret key<input name="secretAccessKey" type="password" required></label>
+      <p class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="submit">Use this key</button>
+        <button type="button" data-back>Cancel</button>
+      </div>
+    </form>
+
+    <div id="sync-key-done" hidden>
+      <p role="status">This device now uses the new key, and your other devices will pick it up when they next sync. When they have, delete the old key at your storage provider.</p>
+      <p>Your saved recovery kit still holds the old key. Get an updated one to save in its place:</p>
+      <div class="dialog-actions">
+        <button id="btn-kit-update">Update my recovery kit…</button>
+        <button type="button" data-back>Later</button>
+      </div>
+    </div>
+
+    <h3>Import from Microsoft To Do</h3>
+    <p>Bring your lists and tasks across from Microsoft To Do. Importing again later adds anything new and never changes what is already here.</p>
+    <details id="ms-how">
+      <summary>How to get your data out of To Do</summary>
+      <ol>
+        <li>On a computer, open <a href="https://to-do.office.com" target="_blank" rel="noopener">to-do.office.com</a> in Chrome, Edge or Firefox and sign in. Wait until your lists and tasks are showing.</li>
+        <li>Open the browser's developer tools (F12, or Ctrl+Shift+I; on a Mac, ⌥⌘I) and choose the Console tab.</li>
+        <li>Copy the text below, paste it into the console and press Enter. If the browser asks you to confirm that you want to paste, do as it says and paste again.</li>
+        <li>A file called <code>microsoft-todo-export.json</code> is downloaded. Choose it below.</li>
+      </ol>
+      <textarea id="ms-snippet" rows="5" readonly spellcheck="false" aria-label="Text to paste into the console"></textarea>
+      <div class="dialog-actions"><button id="btn-ms-copy">Copy</button></div>
+      <p class="hint">This reads the copy of your tasks that the To Do page keeps in your browser and saves it as a file on your computer. It sends nothing anywhere. The file holds all your tasks, so delete it once you have imported it.</p>
+    </details>
+    <div class="dialog-actions">
+      <button id="btn-ms-choose">Choose export file…</button>
+      <input id="ms-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <form id="ms-options" class="fields" hidden>
+      <p id="ms-summary"></p>
+      <label>Completed tasks to bring
+        <select name="history">
+          <option value="none">None</option>
+          <option value="30">From the last 30 days</option>
+          <option value="90" selected>From the last 3 months</option>
+          <option value="365">From the last year</option>
+          <option value="all">All of them</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit">Import</button>
+        <button type="button" data-cancel>Cancel</button>
+      </div>
+    </form>
+    <p id="ms-result" class="hint" role="status"></p>
+
+    <h3>Backup</h3>
+    <p>Export a backup file to keep a copy, or to move your tasks by hand. Importing a backup merges it with what is already here.</p>
+    <div class="dialog-actions">
+      <button id="btn-export">Export backup</button>
+      <button id="btn-import">Import backup…</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p id="import-result" class="hint" role="status"></p>
+    <form method="dialog" class="dialog-close"><button>Close</button></form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
