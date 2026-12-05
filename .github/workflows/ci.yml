@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 # The Windows app is cross-compiled on Linux (build.sh), so one Linux job
-# tests and builds it. The check that web/ matches the web app is skipped
-# here, because web-app is not checked out.
+# tests and builds it. web-app is not checked out there, so its check that
+# web/ matches the web app is skipped; the web-copy job does that check.
 jobs:
   build:
     name: Test and build
@@ -38,3 +38,36 @@ jobs:
             build/TodoAlternative.exe
             build/WebView2Loader.dll
             build/web/
+
+  web-copy:
+    name: web/ matches the web app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # A token that can read web-app, which is private, so the default token
+      # cannot. Without it the check is left out (README, "In CI").
+      SIBLINGS_TOKEN: ${{ secrets.SIBLINGS_TOKEN }}
+    steps:
+      # Side by side, as tools/vendor.mjs expects to find them.
+      - uses: actions/checkout@v7
+        with:
+          path: windows-app
+      - uses: actions/checkout@v7
+        if: env.SIBLINGS_TOKEN != ''
+        with:
+          repository: todo-alternative/web-app
+          token: ${{ secrets.SIBLINGS_TOKEN }}
+          path: web-app
+      - uses: actions/setup-node@v7
+        if: env.SIBLINGS_TOKEN != ''
+        with:
+          node-version: lts/*
+          package-manager-cache: false
+      # Fails if web-app is missing as well as if the copy differs, so it
+      # cannot pass by skipping.
+      - name: Check web/ against web-app
+        if: env.SIBLINGS_TOKEN != ''
+        run: node windows-app/tools/vendor.mjs --check
+      - name: Without web-app
+        if: env.SIBLINGS_TOKEN == ''
+        run: echo "::warning::web/ was not checked against web-app - there is no SIBLINGS_TOKEN secret to check out web-app."
