@@ -1,10 +1,11 @@
-// The details of one task: title, steps, My Day, reminder, due date, list and note.
+// The details of one task: title, steps, My Day, reminder, due date, repeat,
+// list and note.
 
-import { INBOX, addDays } from '@todo-alternative/store';
+import { INBOX, addDays, toJsDate } from '@todo-alternative/store';
 import { $, h, syncList, setValue, setText, autoGrow } from './dom.js';
 import { icon } from './icons.js';
 import { viewHref } from './routes.js';
-import { formatDate, formatAgo, formatDateTime, toLocalInput, fromLocalInput } from './format.js';
+import { formatDate, formatAgo, formatDateTime, formatRepeat, toLocalInput, fromLocalInput, WEEKDAYS } from './format.js';
 import { viewInfo, listName } from './views.js';
 
 const NOTE_SAVE_DELAY = 600;
@@ -31,6 +32,18 @@ export function reminderChoices(now) {
   };
 }
 
+// What the repeat shortcuts stand for, as given to store.setRepeat. Weekly
+// with no days repeats on the due date's day of the week.
+export const REPEAT_PRESETS = {
+  daily: { every: 'day' },
+  weekdays: { every: 'week', weekdays: [1, 2, 3, 4, 5] },
+  weekly: { every: 'week' },
+  monthly: { every: 'month' },
+  yearly: { every: 'year' },
+};
+
+const weekdayOf = (date) => toJsDate(date).getDay();
+
 // onMoved(task, listId): the task was moved to another list.
 export function createDetail({ store, onMoved }) {
   const root = $('detail');
@@ -41,6 +54,10 @@ export function createDetail({ store, onMoved }) {
   const newStep = $('d-new-step');
   const due = $('d-due');
   const remind = $('d-remind');
+  const repeatForm = $('d-repeat-custom');
+  const repeatInterval = $('d-repeat-interval');
+  const repeatUnit = $('d-repeat-unit');
+  const repeatDays = $('d-repeat-days');
   const listSelect = $('d-list');
   const note = $('d-note');
   check.append(icon('check'));
@@ -120,6 +137,80 @@ export function createDetail({ store, onMoved }) {
     if (days !== undefined) setDue(addDays(store.today(), Number(days)));
   });
 
+  // ---- repeat. Setting a rule on a task with no due date makes it due today,
+  // and clearing the due date stops it repeating: the store does both.
+  const setRepeat = (rule) => { if (taskId) store.setRepeat(taskId, rule); };
+  $('d-repeat-clear').addEventListener('click', () => { closeCustom(); setRepeat(null); });
+  $('d-repeat-chips').addEventListener('click', (e) => {
+    const preset = e.target.closest('button')?.dataset.preset;
+    if (preset === 'custom') openCustom();
+    else if (REPEAT_PRESETS[preset]) setRepeat(REPEAT_PRESETS[preset]);
+  });
+  $('d-repeat').addEventListener('click', () => (repeatForm.hidden ? openCustom() : closeCustom()));
+
+  // The Custom editor: every N days, weeks (on chosen days), months or years.
+  repeatDays.append(...WEEKDAYS.map((name, day) => h('button', { type: 'button', 'data-day': String(day), 'aria-pressed': 'false' }, name)));
+  const chosenDays = () => [...repeatDays.children].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => Number(b.dataset.day));
+  const showUnits = () => {
+    const plural = Number(repeatInterval.value) !== 1;
+    for (const o of repeatUnit.options) setText(o, plural ? `${o.value}s` : o.value);
+    repeatDays.hidden = repeatUnit.value !== 'week';
+  };
+  repeatInterval.addEventListener('input', showUnits);
+  repeatUnit.addEventListener('change', showUnits);
+  repeatDays.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  });
+  function openCustom() {
+    const task = current();
+    if (!task) return;
+    // Start from the task's rule, or else weekly on the day it is due.
+    const rule = task.repeat ?? { every: 'week', interval: 1, weekdays: [weekdayOf(task.dueDate ?? store.today())] };
+    repeatInterval.value = String(rule.interval);
+    repeatUnit.value = rule.every;
+    for (const b of repeatDays.children) b.setAttribute('aria-pressed', String(!!rule.weekdays?.includes(Number(b.dataset.day))));
+    showUnits();
+    repeatForm.hidden = false;
+    renderRepeat(task);
+    repeatInterval.focus();
+  }
+  function closeCustom() {
+    if (repeatForm.hidden) return;
+    const hadFocus = repeatForm.contains(document.activeElement);
+    repeatForm.hidden = true;
+    const task = current();
+    if (task) renderRepeat(task);
+    if (hadFocus) $('d-repeat').focus();
+  }
+  repeatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const every = repeatUnit.value;
+    const days = chosenDays();
+    setRepeat({ every, interval: Number(repeatInterval.value), ...(every === 'week' && days.length ? { weekdays: days } : {}) });
+    closeCustom();
+  });
+  $('d-repeat-cancel').addEventListener('click', closeCustom);
+  repeatForm.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    e.stopPropagation();
+    closeCustom();
+  });
+
+  function renderRepeat(task) {
+    const rule = task.repeat;
+    const editing = !repeatForm.hidden;
+    $('d-repeat').classList.toggle('set', !!rule);
+    $('d-repeat').setAttribute('aria-expanded', String(editing));
+    setText($('d-repeat-label'), rule ? formatRepeat(rule) : 'Repeat');
+    $('d-repeat-clear').hidden = !rule;
+    $('d-repeat-chips').hidden = !!rule || editing;
+    const next = rule && !task.completed && !editing ? store.nextDueDate(task.id) : null;
+    $('d-repeat-next').hidden = !next;
+    const when = next && formatDate(next, store.today()).replace(/^(Today|Tomorrow)$/, (w) => w.toLowerCase());
+    setText($('d-repeat-next'), next ? `Once this is completed, the next is due ${when}.` : '');
+  }
+
   // ---- list
   listSelect.addEventListener('change', () => {
     const task = current();
@@ -189,6 +280,7 @@ export function createDetail({ store, onMoved }) {
         if (root.contains(document.activeElement)) document.activeElement.blur();
         taskId = task?.id ?? null;
         newStep.value = '';
+        repeatForm.hidden = true;
       }
       root.hidden = !task;
       if (!task) return;
@@ -233,6 +325,8 @@ export function createDetail({ store, onMoved }) {
       setValue(due, task.dueDate ?? '', { force: switched });
       $('d-due-clear').hidden = !task.dueDate;
       $('d-due-chips').hidden = !!task.dueDate;
+
+      renderRepeat(task);
 
       renderLists(task);
 

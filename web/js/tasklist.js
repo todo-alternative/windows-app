@@ -4,13 +4,14 @@ import { dueBucket } from '@todo-alternative/store';
 import { h, syncList, setText } from './dom.js';
 import { icon } from './icons.js';
 import { taskHref } from './routes.js';
-import { formatDate, formatDateTime } from './format.js';
+import { formatDate, formatDateTime, formatRepeat } from './format.js';
 import { viewInfo, listName, isManualOrder } from './views.js';
 import { TASK_TYPE, dropSide, dropZone, dragSource } from './dnd.js';
 
 const BUCKETS = { overdue: 'Earlier', today: 'Today', tomorrow: 'Tomorrow', later: 'Later' };
 
-// The small line under a task's title: [text, class, icon name] parts.
+// The small line under a task's title: [text, class, icon name, label] parts.
+// The label is for a part shown only as an icon.
 export function metaParts(store, task, state) {
   const parts = [];
   const view = viewInfo(store, state.viewId);
@@ -21,6 +22,9 @@ export function metaParts(store, task, state) {
     const overdue = task.dueDate < state.today && !task.completed;
     parts.push([formatDate(task.dueDate, state.today), overdue ? 'overdue' : '', 'calendar']);
   }
+  // A task that repeats: only the open occurrence, as the completed ones have
+  // done their repeating. Its rule is in the details.
+  if (task.repeat && !task.completed) parts.push(['', 'repeats', 'repeat', `Repeats: ${formatRepeat(task.repeat)}`]);
   // A reminder still to come. One whose time has passed has done its work.
   if (task.reminder !== null && !task.completed && task.reminder > store.now()) parts.push([formatDateTime(task.reminder, state.today), '', 'bell']);
   if (task.note.trim()) parts.push(['Note', '', 'note']);
@@ -102,7 +106,7 @@ export function createTaskList({ store, el, emptyEl, prefs }) {
     const signature = JSON.stringify(meta);
     if (body.dataset.meta !== signature) {
       body.dataset.meta = signature;
-      body.children[1].replaceChildren(...meta.map(([text, cls, ic]) => h('span', { class: cls || null }, ic && icon(ic), text)));
+      body.children[1].replaceChildren(...meta.map(([text, cls, ic, label]) => h('span', { class: cls || null, title: label, 'aria-label': label, role: label && 'img' }, ic && icon(ic), text)));
     }
   }
 

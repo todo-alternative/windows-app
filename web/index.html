@@ -127,6 +127,36 @@
             <button type="button" data-days="1">Tomorrow</button>
             <button type="button" data-days="7">Next week</button>
           </div>
+          <div class="card-row">
+            <button id="d-repeat" class="row-btn" aria-expanded="false" aria-controls="d-repeat-custom"><span data-icon="repeat"></span><span id="d-repeat-label">Repeat</span></button>
+            <button id="d-repeat-clear" class="icon-btn small" title="Stop repeating" aria-label="Stop repeating" hidden><span data-icon="close"></span></button>
+          </div>
+          <div class="chips" id="d-repeat-chips">
+            <button type="button" data-preset="daily">Daily</button>
+            <button type="button" data-preset="weekdays">Weekdays</button>
+            <button type="button" data-preset="weekly">Weekly</button>
+            <button type="button" data-preset="monthly">Monthly</button>
+            <button type="button" data-preset="yearly">Yearly</button>
+            <button type="button" data-preset="custom">Custom</button>
+          </div>
+          <form class="repeat-custom" id="d-repeat-custom" hidden>
+            <div class="repeat-every">
+              <label for="d-repeat-interval">Every</label>
+              <input id="d-repeat-interval" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required>
+              <select id="d-repeat-unit" aria-label="Unit">
+                <option value="day">day</option>
+                <option value="week">week</option>
+                <option value="month">month</option>
+                <option value="year">year</option>
+              </select>
+            </div>
+            <div class="repeat-days" id="d-repeat-days" role="group" aria-label="On these days"></div>
+            <div class="repeat-actions">
+              <button type="button" class="btn" id="d-repeat-cancel">Cancel</button>
+              <button type="submit" class="btn primary">Save</button>
+            </div>
+          </form>
+          <p class="card-note" id="d-repeat-next" hidden></p>
         </section>
 
         <section class="card">
