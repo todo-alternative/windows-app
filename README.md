@@ -59,6 +59,13 @@ the download page.
 CI (`.github/workflows/ci.yml`) runs the tests, builds the app and keeps the
 built folder as an artifact of the run.
 
+### In CI
+
+| Job | What |
+|---|---|
+| Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build. |
+| web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. `web-app` is private, so this needs a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read the contents of `web-app`. Without it the job still passes, with a warning that the check was left out. |
+
 ## Tests
 
 ```sh
