@@ -12,7 +12,10 @@ this way is [decision 23](../overview/docs/decisions.md); start with the
 - Shows the web app, served to the WebView from files on disk at
   `https://app.todoalternative.com/` (see below). Nothing is fetched from the
   network except by sync, which goes straight to the user's bucket as it does
-  in a browser, so the bucket needs the same CORS settings as for the web app.
+  in a browser. WebView2 enforces CORS as a browser does, and the page's
+  origin is `https://app.todoalternative.com`, so the bucket's CORS settings
+  must allow that origin as well as the web app's (`https://todo-alternative.com`).
+  Without it, setting up sync fails with "Could not reach the storage".
 - **Reminders** become Windows notifications, with **Complete** and **Snooze 1
   hour**, by the rules of decision 21 and formats section 5.6, which are the
   Android app's too: a reminder is shown when its time comes; one that came
