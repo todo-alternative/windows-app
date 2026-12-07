@@ -254,6 +254,7 @@
         <button id="btn-sync-rejoin" hidden>Use a new setup code…</button>
         <button id="btn-sync-stop">Stop syncing on this device</button>
       </div>
+      <p class="hint"><button id="btn-sync-scope" class="link">Sync scope…</button> A look at how sync is getting on, for the curious.</p>
       <div id="sync-code-box" hidden>
         <p>On the other device, open this app, choose “I have a setup code”, and paste this:</p>
         <textarea id="sync-code" rows="4" readonly spellcheck="false" aria-label="Setup code"></textarea>
@@ -378,6 +379,32 @@
     </div>
     <p id="import-result" class="hint" role="status"></p>
     <form method="dialog" class="dialog-close"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="scope" class="dialog scope" aria-labelledby="scope-title">
+    <h2 id="scope-title">Sync scope</h2>
+    <p class="hint">What sync is doing under the covers. It is here for the curious, and for finding out what is wrong when something is; sync needs none of it looked at. It shows no keys and no tasks.</p>
+    <p id="scope-status" role="status"></p>
+
+    <h3>On this device</h3>
+    <dl id="scope-facts" class="scope-facts"></dl>
+
+    <h3>In the storage</h3>
+    <p class="hint">Finding out what is there means asking the storage to list it, so it is done only when you ask. Nothing is fetched or changed.</p>
+    <div class="dialog-actions"><button id="btn-scope-look">Look in the storage</button></div>
+    <p id="scope-storage-error" class="error" role="alert"></p>
+    <div id="scope-storage"></div>
+
+    <h3>Activity</h3>
+    <p class="hint">Every request to the storage since this tab was opened, newest first, round by round. Other tabs and devices keep their own.</p>
+    <p id="scope-log-empty" class="hint">Nothing yet.</p>
+    <ol id="scope-log" class="scope-log"></ol>
+
+    <textarea id="scope-text" rows="8" readonly spellcheck="false" aria-label="The sync scope as text" hidden></textarea>
+    <div class="dialog-actions">
+      <button id="btn-scope-copy">Copy as text</button>
+      <button id="btn-scope-close">Close</button>
+    </div>
   </dialog>
 
   <script type="module" src="js/main.js"></script>

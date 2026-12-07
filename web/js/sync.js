@@ -6,7 +6,8 @@
 // the overview repository's docs/device-revocation.md; the library does it.
 // Here are the screens: set up (and save the kit), join with a setup code,
 // recover with the kit, the device list, removing a device, and changing the
-// storage's access key afterwards.
+// storage's access key afterwards. And, for those who want to see how sync
+// is getting on, the way in to the sync scope (syncscope.js).
 
 import {
   createDeviceSync, AutoSync, S3Error, MembershipError, normalizeStorage, decodeSetup, decodeRecoveryKit,
@@ -14,6 +15,8 @@ import {
 import { $, h, setText } from './dom.js';
 import { formatAgo } from './format.js';
 import { qrSvg } from './qr.js';
+import { createScopeLog } from './scopelog.js';
+import { createSyncScope } from './syncscope.js';
 
 const STORAGE_KEY = 'sync.storage'; // kept with the task data, in the store's storage
 const OLD_CONFIG_KEY = 'sync.config'; // from before devices had keys of their own
@@ -65,6 +68,17 @@ export async function createSyncUi({ store }) {
   let pending = null; // a removal or recovery under way: { recovery, storage, name, devices }
   let afterAsk = null;
 
+  // For the sync scope: every request to the storage is noted, and every
+  // round. `why` is what brought the next round on, when that is known.
+  const log = createScopeLog();
+  const connect = (s) => createDeviceSync({ replica, storage: s, fetch: log.fetchFor(s) });
+  let why = null;
+  const syncBecause = (reason) => {
+    if (!auto) return undefined;
+    why = reason;
+    return auto.trigger();
+  };
+
   const panels = Object.fromEntries([
     'off', 'setup', 'join', 'recover', 'kit', 'on', 'out', 'devices', 'ask', 'keep', 'done', 'key', 'key-done',
   ].map((name) => [name, $(`sync-${name}`)]));
@@ -79,16 +93,23 @@ export async function createSyncUi({ store }) {
   const isOut = () => removed(auto?.status.error);
   const home = () => show(pendingKit ? 'kit' : !device ? 'off' : isOut() ? 'out' : 'on');
 
-  function renderStatus() {
-    $('btn-settings').classList.toggle('attention', auto?.status.state === 'error' || (outdated && !device));
-    if (!auto) return;
+  // The state of sync, in words.
+  function statusText() {
+    if (!auto) return '';
     const { state, lastSyncedAt, error, warnings } = auto.status;
     const parts = [];
     if (state === 'syncing') parts.push('Syncing…');
     else if (state === 'error') parts.push(`Could not sync. ${describeError(error)}${error instanceof MembershipError ? '' : ' It will try again by itself.'}`);
     else if (lastSyncedAt) parts.push(`Synced ${formatAgo(lastSyncedAt, Date.now())}.`);
     if (state !== 'error') parts.push(...warnings);
-    setText($('sync-status'), parts.join(' '));
+    return parts.join(' ');
+  }
+
+  function renderStatus() {
+    $('btn-settings').classList.toggle('attention', auto?.status.state === 'error' || (outdated && !device));
+    if (!auto) return;
+    const { state, error } = auto.status;
+    setText($('sync-status'), statusText());
     $('sync-status').classList.toggle('error', state === 'error');
     // Locked out of the storage: its key was changed while this device was
     // away. A setup code from another device has the new one.
@@ -141,7 +162,13 @@ export async function createSyncUi({ store }) {
     storage = newStorage;
     device = newDevice;
     info = null;
-    auto = new AutoSync({ engine: { sync: () => device.sync() }, replica, lock, onStatus });
+    why = 'at start';
+    const round = () => {
+      const reason = why ?? 'by itself';
+      why = null;
+      return log.round(reason, () => newDevice.sync());
+    };
+    auto = new AutoSync({ engine: { sync: round }, replica, lock, onStatus });
     auto.start();
   }
 
@@ -149,13 +176,13 @@ export async function createSyncUi({ store }) {
   // It is kept only if a first sync then works.
   function adopt(candidateStorage, begin) {
     const s = normalizeStorage(candidateStorage);
-    const candidate = createDeviceSync({ replica, storage: s });
+    const candidate = connect(s);
     return lock(async () => {
       const fresh = !(await candidate.status()).setUp;
       let result;
       try {
         result = await begin(candidate);
-        await candidate.sync();
+        await log.round('setting up', () => candidate.sync());
       } catch (err) {
         if (fresh) await candidate.leave();
         throw err;
@@ -189,7 +216,7 @@ export async function createSyncUi({ store }) {
       if (stored) {
         try {
           const s = normalizeStorage(stored);
-          const d = createDeviceSync({ replica, storage: s });
+          const d = connect(s);
           if ((await d.status()).setUp) start(s, d);
         } catch (err) {
           console.error('Sync configuration could not be used:', err);
@@ -245,7 +272,7 @@ export async function createSyncUi({ store }) {
 
   submit(panels.recover, async (data) => {
     const kit = decodeRecoveryKit(data.get('kit'));
-    const candidate = createDeviceSync({ replica, storage: kit.storage });
+    const candidate = connect(normalizeStorage(kit.storage));
     const devices = inOrder(await lock(() => candidate.devices({ recovery: kit.recovery })));
     pending = { ...kit, name: data.get('name').trim(), devices, recovering: true };
     panels.recover.reset();
@@ -382,7 +409,9 @@ export async function createSyncUi({ store }) {
   $('btn-out-join').addEventListener('click', () => show('join'));
   $('btn-sync-key').addEventListener('click', () => show('key'));
   $('btn-done-key').addEventListener('click', () => show('key'));
-  $('btn-sync-now').addEventListener('click', () => auto?.trigger());
+  $('btn-sync-now').addEventListener('click', () => syncBecause('asked for'));
+  const scope = createSyncScope({ log, lock, describeError, current: () => ({ device, status: statusText() }) });
+  $('btn-sync-scope').addEventListener('click', () => scope.open());
   for (const button of document.querySelectorAll('#settings [data-cancel], #settings [data-back]')) {
     button.addEventListener('click', () => {
       pending = null;
@@ -411,9 +440,9 @@ export async function createSyncUi({ store }) {
   }
 
   // Catch up promptly when the device comes back online or the app back into view.
-  addEventListener('online', () => auto?.trigger());
+  addEventListener('online', () => syncBecause('back online'));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && auto && Date.now() - (auto.status.lastSyncedAt ?? 0) > 15_000) auto.trigger();
+    if (document.visibilityState === 'visible' && auto && Date.now() - (auto.status.lastSyncedAt ?? 0) > 15_000) syncBecause('back in view');
   });
   if (channel) channel.onmessage = () => load();
 
@@ -424,6 +453,6 @@ export async function createSyncUi({ store }) {
     opened: () => home(),
     get status() { return auto?.status ?? null; },
     get enabled() { return !!auto; },
-    syncNow: () => auto?.trigger(),
+    syncNow: () => syncBecause('asked for'),
   };
 }

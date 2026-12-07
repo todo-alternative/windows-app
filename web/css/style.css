@@ -309,6 +309,21 @@ button.row-btn:hover, label.row-btn:hover { background: var(--hover); }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.9rem; }
 .dialog button { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); }
 .dialog button:hover { background: var(--hover); }
+.dialog button.link { padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; }
+.dialog.scope { width: min(46rem, calc(100vw - 2rem)); }
+.scope-facts { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.35rem 1rem; margin: 0 0 0.9rem; font-size: 0.9rem; }
+.scope-facts dt { color: var(--muted); }
+.scope-facts dd { margin: 0; overflow-wrap: anywhere; }
+.scope-table { width: 100%; margin-bottom: 0.9rem; border-collapse: collapse; font-size: 0.85rem; }
+.scope-table th, .scope-table td { padding: 0.25rem 0.75rem 0.25rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: normal; }
+.scope-table thead th { color: var(--muted); }
+.scope-key { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.scope-log { margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.scope-log details { margin-bottom: 0; }
+.scope-log summary { margin-bottom: 0.3rem; color: var(--text); font-size: 0.9rem; }
+.scope-log summary.error { color: var(--danger); }
+#scope-storage p { font-size: 0.9rem; }
+@media (max-width: 34rem) { .scope-facts { grid-template-columns: 1fr; gap: 0.1rem; } .scope-facts dd { margin-bottom: 0.4rem; } }
 .dialog-close { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
 
 .banner { position: fixed; z-index: 10; left: 50%; bottom: 5rem; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); padding: 0.7rem 1rem; background: var(--text); color: var(--bg); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
