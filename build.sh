@@ -5,8 +5,8 @@
 #   ./tools/get-deps.sh     # once
 #   ./build.sh              # build/TodoAlternative.exe, with build/web/ beside it
 #
-# build/ is then the whole app: the program, WebView2's loader and the web
-# app's files. Copy it
+# build/ is then the whole app: the program, WebView2's loader, the web app's
+# files and THIRD-PARTY-NOTICES.txt. Copy it
 # anywhere on a Windows machine and run TodoAlternative.exe.
 set -eu
 cd "$(dirname "$0")"
@@ -35,4 +35,5 @@ wait
 cp "$SDK/x64/WebView2Loader.dll" build/
 rm -rf build/web
 cp -r web build/web
+./tools/notices.sh
 echo "Built build/TodoAlternative.exe"
