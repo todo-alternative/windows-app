@@ -50,10 +50,20 @@ and `xz`:
 ```
 
 `build/` is then the whole app: `TodoAlternative.exe`, `WebView2Loader.dll`
-(Microsoft's, from the SDK, meant to be shipped with apps) and `web/`. Copy
+(Microsoft's, from the SDK, meant to be shipped with apps), `web/` and
+`THIRD-PARTY-NOTICES.txt`. Copy
 the folder anywhere on a Windows machine and run the program. From WSL, copy
 it under `/mnt/c/` first. The versions of the SDK and the compiler are fixed
 in `tools/get-deps.sh`, with each download's checksum.
+
+`THIRD-PARTY-NOTICES.txt` (written by `tools/notices.sh`) has the notices of
+the code from others in the app, which their licenses ask to go with it
+([overview decision 28](../overview/docs/decisions.md)): WebView2's loader
+(Microsoft's BSD-style license), and in the program LLVM's C++ runtime and
+parts of the MinGW-w64 C runtime, which `-static` links in. The first two
+come from what `tools/get-deps.sh` downloads; the MinGW-w64 runtime's are a
+copy in `notices/`, as llvm-mingw does not include them. Whoever adds a
+library, or another DLL beside the program, adds its notice there too.
 
 The program needs the WebView2 Runtime, which is part of Windows 11 and comes
 with Windows 10's updates; if it is missing, the program says so and offers
@@ -149,5 +159,6 @@ not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
 | `src/compat/` | A header the Windows SDK spells differently from llvm-mingw |
 | `res/` | The icon, the manifest (per-monitor DPI, UTF-8, present-day controls) and version information |
 | `web/` | The copy of the web app. Do not edit; see above |
-| `tools/` | Downloading the SDK and compiler, copying the web app, making the icon |
+| `tools/` | Downloading the SDK and compiler, copying the web app, making the icon, writing the third-party notices |
+| `notices/` | The MinGW-w64 runtime's notices, for `THIRD-PARTY-NOTICES.txt` |
 | `test/` | `npm test` |
