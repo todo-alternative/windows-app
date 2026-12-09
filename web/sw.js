@@ -33,6 +33,7 @@ const ASSETS = [
   'js/shell.js',
   'js/sidebar.js',
   'js/suggestions.js',
+  'js/summary.js',
   'js/sync.js',
   'js/syncscope.js',
   'js/tasklist.js',
@@ -96,4 +97,18 @@ self.addEventListener('fetch', (event) => {
     event.waitUntil(fresh.catch(() => {}));
     return cached;
   }));
+});
+
+// The daily summary (js/summary.js) was clicked: show Planned, in a window
+// that is open already if there is one.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const { scope } = self.registration;
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const client = windows.find((c) => c.url.startsWith(scope));
+    if (!client) return self.clients.openWindow(new URL('./#/v/planned', scope).href);
+    client.postMessage({ type: 'open-planned' });
+    return client.focus();
+  })());
 });

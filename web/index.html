@@ -378,6 +378,14 @@
       <input id="import-file" type="file" accept="application/json,.json" hidden>
     </div>
     <p id="import-result" class="hint" role="status"></p>
+
+    <div id="summary-setting" class="fields">
+      <h3>Notifications</h3>
+      <label class="check-row"><input id="summary-on" type="checkbox"> Daily summary of tasks due</label>
+      <label id="summary-time-row" hidden>Time<input id="summary-time" type="time" required></label>
+      <p id="summary-problem" class="error" role="status"></p>
+      <p class="hint">Once a day, at the time you choose, a notification lists the tasks due that day. Nothing on days with none. It can only come while the app is open in this browser, in the background or not; if the app is closed at that time, it comes when you next open it that day. This is a setting of this browser only.</p>
+    </div>
     <form method="dialog" class="dialog-close"><button>Close</button></form>
   </dialog>
 

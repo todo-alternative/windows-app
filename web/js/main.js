@@ -11,6 +11,7 @@ import { createDetail } from './detail.js';
 import { createSuggestions } from './suggestions.js';
 import { createSyncUi } from './sync.js';
 import { createMsImportUi } from './msimport.js';
+import { createSummary } from './summary.js';
 import { inShell, connectShell } from './shell.js';
 
 const CHANNEL = 'todo-alternative';
@@ -212,10 +213,19 @@ const settings = $('settings');
 const syncUi = await createSyncUi({ store });
 const msImportUi = createMsImportUi({ store });
 
+// Not in the Windows app: it allows the page no notifications of its own.
+$('summary-setting').hidden = inShell;
+const summary = inShell ? null : createSummary({
+  store,
+  sync: async () => syncUi.syncNow('daily summary'),
+  open: () => go(viewHref('planned')),
+});
+
 $('btn-settings').addEventListener('click', async () => {
   setText($('import-result'), '');
   syncUi.opened();
   msImportUi.opened();
+  summary?.opened();
   settings.showModal();
   const persisted = await navigator.storage?.persisted?.().catch(() => false);
   setText($('storage-status'), persisted
