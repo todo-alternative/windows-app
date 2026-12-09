@@ -453,6 +453,6 @@ export async function createSyncUi({ store }) {
     opened: () => home(),
     get status() { return auto?.status ?? null; },
     get enabled() { return !!auto; },
-    syncNow: () => syncBecause('asked for'),
+    syncNow: (why = 'asked for') => syncBecause(why),
   };
 }
