@@ -1,5 +1,6 @@
 {
   "name": "@todo-alternative/windows-app",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "The Windows app: a native shell around the web app",

@@ -17,7 +17,13 @@ SDK=.deps/webview2/build/native
 CXX="$TOOLS/x86_64-w64-mingw32-clang++"
 
 mkdir -p build/obj
-"$TOOLS/x86_64-w64-mingw32-windres" -I res res/app.rc -O coff -o build/obj/app.res.o
+# The version is package.json's: 1.2.3, for Windows 1,2,3,0.
+VERSION=$(./tools/version.sh)
+cat > build/obj/version.h <<EOF
+#define APP_VERSION "$VERSION"
+#define APP_VERSION_NUMBERS $(echo "$VERSION" | tr . ,),0
+EOF
+"$TOOLS/x86_64-w64-mingw32-windres" -I res -I build/obj res/app.rc -O coff -o build/obj/app.res.o
 
 for f in src/*.cpp; do
   "$CXX" -std=c++20 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unknown-pragmas -municode -DUNICODE -D_UNICODE -DWIN32_LEAN_AND_MEAN -DNOMINMAX -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -DNTDDI_VERSION=0x0A000006 \
@@ -36,4 +42,4 @@ cp "$SDK/x64/WebView2Loader.dll" build/
 rm -rf build/web
 cp -r web build/web
 ./tools/notices.sh
-echo "Built build/TodoAlternative.exe"
+echo "Built build/TodoAlternative.exe $VERSION"

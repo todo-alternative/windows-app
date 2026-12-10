@@ -31,6 +31,12 @@ void registerApp(const std::wstring& exePath, const std::wstring& iconPath);
 // Remove what registerApp wrote.
 void unregisterApp();
 
+// Write a shortcut to the program at exePath, as the file `path` (a .lnk),
+// for the installer to put in the Start menu. It carries the app's identity
+// and activator too: Windows' documented way for an app that is not a package
+// to have notifications, along with the registry entries above.
+bool writeShortcut(const std::wstring& path, const std::wstring& exePath);
+
 // Start taking calls from notifications. onActivate gets the arguments of
 // what was clicked (see showReminder), on the thread that called this, which
 // must run a message loop.

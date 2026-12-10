@@ -17,6 +17,11 @@
 //   --devtools     allow the browser's developer tools and keys (F12)
 //   --unregister   remove what the app keeps in the registry, and exit; the
 //                  user's tasks are left where they are
+//   --quit         have the running copy quit, as Quit in its menu does, and
+//                  wait until it has. Exits with 0 if none was running, 1 if
+//                  it has quit, 2 if it did not. For the installer
+//   --shortcut P   write a shortcut to this program, with the app's identity,
+//                  as the file P (a .lnk), and exit. For the installer
 //   -Embedding     added by Windows when it starts the app to take a click
 //                  on a notification: start without showing the window
 
@@ -57,12 +62,17 @@ const wchar_t kRuntimeDownload[] = L"https://go.microsoft.com/fwlink/p/?LinkId=2
 
 constexpr UINT WM_TRAY = WM_APP + 1;       // from the notification area icon
 constexpr UINT WM_ACTIVATION = WM_APP + 2; // a notification was clicked; lParam: new std::wstring
-constexpr ULONG_PTR kCopyDataShow = 1;     // another copy of the program asks this one to show itself
+constexpr UINT WM_QUIT_APP = WM_APP + 3;   // quit, once the message asking for it has been answered
+// What another copy of the program asks of this one. The installer's copy may
+// be newer than the one running, so do not change what these mean.
+constexpr ULONG_PTR kCopyDataShow = 1;     // show the window
+constexpr ULONG_PTR kCopyDataQuit = 2;     // quit (--quit)
 
 constexpr UINT_PTR kTimerReminders = 1;
 constexpr UINT_PTR kTimerQuit = 2;
 constexpr UINT kMaxTimerWait = 60'000;     // look again at least this often while a reminder is to come
 constexpr UINT kQuitWait = 3'000;          // how long to wait for the page to finish writing
+constexpr DWORD kExitWait = 15'000;        // how long --quit waits for the running copy to be gone
 
 constexpr UINT kTrayId = 1;
 enum MenuId : UINT { kMenuOpen = 100, kMenuStartAtSignIn, kMenuQuit };
@@ -599,8 +609,13 @@ LRESULT CALLBACK windowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_COPYDATA: {
       auto* data = reinterpret_cast<const COPYDATASTRUCT*>(lp);
       if (data->dwData == kCopyDataShow) showWindow();
+      else if (data->dwData == kCopyDataQuit) PostMessageW(hwnd, WM_QUIT_APP, 0, 0);
       return TRUE;
     }
+
+    case WM_QUIT_APP:
+      quit();
+      return 0;
 
     case WM_ACTIVATION: {
       std::unique_ptr<std::wstring> args(reinterpret_cast<std::wstring*>(lp));
@@ -646,6 +661,50 @@ bool hasArg(int argc, wchar_t** argv, const wchar_t* name) {
   return false;
 }
 
+// What follows the option `name`, or null.
+const wchar_t* argAfter(int argc, wchar_t** argv, const wchar_t* name) {
+  for (int i = 1; i + 1 < argc; ++i) {
+    if (_wcsicmp(argv[i], name) == 0) return argv[i + 1];
+  }
+  return nullptr;
+}
+
+// The running copy's window, or null. Waits a little for it, as that copy may
+// still be starting.
+HWND runningWindow() {
+  for (int tries = 0; tries < 50; ++tries) {
+    if (HWND other = FindWindowW(kWindowClass, nullptr)) return other;
+    Sleep(100);
+  }
+  return nullptr;
+}
+
+// --quit: see the top of this file for what it returns.
+int quitRunningCopy() {
+  HANDLE mutex = OpenMutexW(SYNCHRONIZE, FALSE, kInstanceMutex);
+  if (!mutex) return GetLastError() == ERROR_FILE_NOT_FOUND ? 0 : 2;
+  CloseHandle(mutex);  // held open, it would look like a running copy
+
+  HWND other = runningWindow();
+  if (!other) {
+    // It may have been quitting already, and be gone by now.
+    mutex = OpenMutexW(SYNCHRONIZE, FALSE, kInstanceMutex);
+    if (!mutex) return 1;
+    CloseHandle(mutex);
+    return 2;
+  }
+  DWORD pid = 0;
+  GetWindowThreadProcessId(other, &pid);
+  HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, pid);
+  if (!process) return IsWindow(other) ? 2 : 1;
+  COPYDATASTRUCT data{kCopyDataQuit, 0, nullptr};
+  DWORD_PTR answer = 0;
+  SendMessageTimeoutW(other, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&data), SMTO_ABORTIFHUNG, 5'000, &answer);
+  const bool gone = WaitForSingleObject(process, kExitWait) == WAIT_OBJECT_0;
+  CloseHandle(process);
+  return gone ? 1 : 2;
+}
+
 std::wstring localAppData() {
   PWSTR path = nullptr;
   std::wstring out;
@@ -667,22 +726,23 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     settings::clear();
     return 0;
   }
+  if (hasArg(argc, argv, L"--quit")) return quitRunningCopy();
+  if (hasArg(argc, argv, L"--shortcut")) {
+    const wchar_t* path = argAfter(argc, argv, L"--shortcut");
+    return path && notify::writeShortcut(path, exePath()) ? 0 : 1;
+  }
   LocalFree(argv);
 
   // One copy at a time: a second one shows the first and goes.
   HANDLE mutex = CreateMutexW(nullptr, FALSE, kInstanceMutex);
   if (GetLastError() == ERROR_ALREADY_EXISTS) {
     if (!background && !byNotification) {
-      for (int tries = 0; tries < 50; ++tries) {
-        if (HWND other = FindWindowW(kWindowClass, nullptr)) {
-          DWORD pid = 0;
-          GetWindowThreadProcessId(other, &pid);
-          AllowSetForegroundWindow(pid);
-          COPYDATASTRUCT data{kCopyDataShow, 0, nullptr};
-          SendMessageW(other, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&data));
-          break;
-        }
-        Sleep(100);  // the first copy may still be starting
+      if (HWND other = runningWindow()) {
+        DWORD pid = 0;
+        GetWindowThreadProcessId(other, &pid);
+        AllowSetForegroundWindow(pid);
+        COPYDATASTRUCT data{kCopyDataShow, 0, nullptr};
+        SendMessageW(other, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&data));
       }
     }
     return 0;

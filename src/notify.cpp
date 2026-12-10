@@ -1,7 +1,9 @@
 #include "notify.h"
 
 #include <notificationactivationcallback.h>
+#include <propsys.h>
 #include <roapi.h>
+#include <shlobj.h>
 #include <shobjidl.h>
 #include <windows.data.xml.dom.h>
 #include <windows.ui.notifications.h>
@@ -32,6 +34,10 @@ const wchar_t kGroup[] = L"reminders";
 
 // Windows limits a notification's tag to 64 characters.
 constexpr size_t kMaxTag = 64;
+
+// A shortcut's System.AppUserModel.ID and .ToastActivatorCLSID.
+const PROPERTYKEY kShortcutAppId = {{0x9f4c2855, 0x9f79, 0x4b39, {0xa8, 0xd0, 0xe1, 0xd4, 0x2d, 0xe1, 0xd5, 0xf3}}, 5};
+const PROPERTYKEY kShortcutActivator = {{0x9f4c2855, 0x9f79, 0x4b39, {0xa8, 0xd0, 0xe1, 0xd4, 0x2d, 0xe1, 0xd5, 0xf3}}, 26};
 
 std::wstring appIdKey() { return std::wstring(L"Software\\Classes\\AppUserModelId\\") + kAppId; }
 std::wstring clsidKey() { return std::wstring(L"Software\\Classes\\CLSID\\") + kActivatorClsidString; }
@@ -216,6 +222,37 @@ void unregisterApp() {
   RegDeleteKeyW(HKEY_CURRENT_USER, appIdKey().c_str());
   RegDeleteTreeW(HKEY_CURRENT_USER, clsidKey().c_str());
   RegDeleteKeyW(HKEY_CURRENT_USER, clsidKey().c_str());
+}
+
+bool writeShortcut(const std::wstring& path, const std::wstring& exe) {
+  if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return false;
+  bool saved = false;
+  {
+    ComPtr<IShellLinkW> link;
+    ComPtr<IPropertyStore> properties;
+    ComPtr<IPersistFile> file;
+    if (SUCCEEDED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&link)))) {
+      link->SetPath(exe.c_str());
+      link->SetWorkingDirectory(dirName(exe).c_str());
+      link->SetIconLocation(exe.c_str(), 0);
+      if (SUCCEEDED(link.As(&properties))) {
+        // The store copies the values, so they need no freeing here.
+        PROPVARIANT id{};
+        id.vt = VT_LPWSTR;
+        id.pwszVal = const_cast<wchar_t*>(kAppId);
+        properties->SetValue(kShortcutAppId, id);
+        CLSID clsid = kActivatorClsid;
+        PROPVARIANT activator{};
+        activator.vt = VT_CLSID;
+        activator.puuid = &clsid;
+        properties->SetValue(kShortcutActivator, activator);
+        properties->Commit();
+      }
+      saved = SUCCEEDED(link.As(&file)) && SUCCEEDED(file->Save(path.c_str(), TRUE));
+    }
+  }
+  CoUninitialize();
+  return saved;
 }
 
 bool startActivator(std::function<void(const std::wstring&)> onActivate) {
