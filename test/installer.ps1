@@ -32,10 +32,16 @@ $clsid = '{BB2F3041-C107-4CA4-BA9C-86A2913DF6CC}'
 $clsidKey = "HKCU:\Software\Classes\CLSID\$clsid"
 $task = "Installer test $([guid]::NewGuid())"
 
-# The page is reached through the browser's debugging port. The app passes
-# this on to WebView2, and so does the copy the installer starts.
+# The page is reached through the browser's debugging port, which WebView2 is
+# told to open from outside the app. In a program run as administrator, as
+# everything is on GitHub's runners, WebView2 takes that only from a policy for
+# the whole machine, and ignores the environment variable:
+# https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security
 $port = 9222
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$port"
+$portArgument = "--remote-debugging-port=$port"
+$policyKey = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+$policyName = 'TodoAlternative.exe'
+$elevated = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
 function Step($what) { Write-Host "== $what" }
 
@@ -134,7 +140,16 @@ function Uninstall {
   $null = WaitFor 'the program is gone' { -not (Test-Path $program) -and -not (Test-Path $uninstallKey) }
 }
 
+$failed = $false
 try {
+  if ($elevated) {
+    # Not both: the policy is read only if the variable is not set.
+    Remove-Item Env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS -ErrorAction SilentlyContinue
+    SetRegValue $policyKey $policyName $portArgument
+  } else {
+    $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $portArgument
+  }
+
   Check (-not (Test-Path $program) -and -not (AppProcess)) 'the app is not here to begin with'
 
   Step 'Install'
@@ -185,8 +200,15 @@ try {
 } catch {
   Write-Host "::error::$_"
   Write-Host $_.ScriptStackTrace
+  Write-Host "Elevated: $elevated"
   Write-Host 'Processes:'
-  Get-Process TodoAlternative, msedgewebview2 -ErrorAction SilentlyContinue | Format-Table Id, StartTime, Path | Out-Host
+  Get-CimInstance Win32_Process -Filter "Name = 'TodoAlternative.exe' OR Name = 'msedgewebview2.exe'" |
+    ForEach-Object { Write-Host "  $($_.ProcessId) $($_.CreationDate) $($_.CommandLine)" }
+  Write-Host "Listening on port ${port}:"
+  Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Out-Host
   if (Test-Path $program) { Get-ChildItem $program | Out-Host }
-  exit 1
+  $failed = $true
+} finally {
+  if ($elevated -and (Test-Path $policyKey)) { Remove-ItemProperty $policyKey $policyName -ErrorAction SilentlyContinue }
 }
+if ($failed) { exit 1 }
