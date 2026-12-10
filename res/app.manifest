@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity type="win32" name="com.todoalternative.app" version="0.1.0.0"/>
+  <!-- Not the app's version, which is in package.json: Windows makes no use of this one. -->
+  <assemblyIdentity type="win32" name="com.todoalternative.app" version="1.0.0.0"/>
   <!-- Windows 10 and 11. -->
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
     <application>

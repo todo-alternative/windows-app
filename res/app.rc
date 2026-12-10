@@ -1,12 +1,13 @@
 #include <windows.h>
 #include "../src/resource.h"
+#include "version.h"  // written by build.sh, from package.json
 
 IDI_APP ICON "app.ico"
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION APP_VERSION_NUMBERS
+PRODUCTVERSION APP_VERSION_NUMBERS
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -14,12 +15,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
+      VALUE "CompanyName", "Bozeman Pass, Inc."
       VALUE "FileDescription", "Todo Alternative"
-      VALUE "FileVersion", "0.1.0"
+      VALUE "FileVersion", APP_VERSION
       VALUE "InternalName", "TodoAlternative"
       VALUE "OriginalFilename", "TodoAlternative.exe"
       VALUE "ProductName", "Todo Alternative"
-      VALUE "ProductVersion", "0.1.0"
+      VALUE "ProductVersion", APP_VERSION
     END
   END
   BLOCK "VarFileInfo"

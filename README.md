@@ -35,7 +35,7 @@ this way is [decision 23](../overview/docs/decisions.md); start with the
   light or dark setting, links opening in the user's browser, and none of a
   browser's own keys (F5, Ctrl+P) or menu items (Back, Print, Inspect).
 
-Not yet: an installer, code signing, or the shell keeping the sync keys in
+Not yet: code signing, a public release, or the shell keeping the sync keys in
 Windows' own key storage (decision 23 lists these).
 
 ## Building
@@ -69,15 +69,74 @@ The program needs the WebView2 Runtime, which is part of Windows 11 and comes
 with Windows 10's updates; if it is missing, the program says so and offers
 the download page.
 
-CI (`.github/workflows/ci.yml`) runs the tests, builds the app and keeps the
-built folder as an artifact of the run.
+CI (`.github/workflows/ci.yml`) runs the tests, builds the app and the
+installer, and keeps both as artifacts of the run.
+
+The version is the one in `package.json`, and nowhere else: the builds take it
+from there, for the program and for the installer.
+
+### The installer
+
+```sh
+sudo apt install nsis   # once: 3.08 or later
+./build.sh
+./installer.sh          # dist/TodoAlternative-Setup-<version>.exe
+```
+
+It is made with [NSIS](https://nsis.sourceforge.io/), from
+`installer/installer.nsi`. It installs for the current user, in
+`%LOCALAPPDATA%\Programs\Todo Alternative`, so it needs no administrator
+rights, and adds a Start menu shortcut and an entry in Installed apps.
+
+- Installing over an older version upgrades it. A running copy is first asked
+  to quit (`TodoAlternative.exe --quit`), which lets it finish writing. If it
+  does not quit, nothing is changed.
+- If the WebView2 Runtime is missing, it offers to download it from Microsoft
+  and install it.
+- Uninstalling runs `--unregister` and **leaves the user's tasks**, unless
+  they tick the box to delete them too.
+- `/S` installs or uninstalls without showing anything (as winget will). It
+  then installs a missing WebView2 Runtime without asking, starts the app
+  again if an upgrade had to stop it, and never deletes the tasks. The exit
+  code is 0 if it worked.
+
+To sign, set `SIGN` to a program that signs the one file it is given, in
+place; `installer.sh` runs it for the program, the uninstaller and the
+installer. Nothing is signed yet (issue #3).
 
 ### In CI
 
 | Job | What |
 |---|---|
-| Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build. |
+| Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build and the installer. |
+| Installer on Windows | Runs `test/installer.ps1` with the installer just built: installs, starts the app and waits for its page, upgrades and uninstalls it while it runs, installs again, and checks that a task added on the way is still there. |
 | web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. `web-app` is private, so this needs a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read the contents of `web-app`. Without it the job still passes, with a warning that the check was left out. |
+
+### Releasing
+
+Releases are published in [releases](https://github.com/todo-alternative/releases),
+a repository with nothing but downloads, as this one is private.
+
+1. Set the version in `package.json`, and write what is new under a heading
+   for it in `CHANGELOG.md`. That becomes the release's notes, so write it for
+   the people who use the app. Merge both to `main`.
+2. Tag that commit with the version and push the tag:
+
+   ```sh
+   git tag v1.2.3 && git push origin v1.2.3
+   ```
+
+`.github/workflows/release.yml` then checks that the tag, the version and the
+notes agree, runs all of CI, and publishes the installer that CI tested, with
+its SHA-256 checksum, as `windows-v1.2.3` (other platforms' downloads may come
+to share the repository). A release is never replaced: if something is wrong
+with one, release another version.
+
+Until the installer is signed (issue #3) these are marked as pre-releases, for
+internal testing.
+
+It needs a secret, `RELEASES_TOKEN`: a fine-grained token with read and write
+access to the contents of `releases`, and to nothing else.
 
 ## Tests
 
@@ -93,16 +152,25 @@ npm test    # nothing to install
 The page's side of the messages is tested in web-app (`e2e/shell.spec.mjs`),
 with a stand-in for the shell.
 
-Not automated yet: the program itself on Windows. Run that way by hand in
-December 2026 (Windows 11), it loaded the web app from disk with the secure
-context it needs; showed a reminder at its time and took it down when the task
-was completed; did not show one typed in for a time already past; closed to
-the notification area; showed the one copy when started again; and took
-Complete and open from a notification both while running and when Windows had
-to start it (driven through the toast activator as Windows does). Not yet
-tried by hand: the tray menu, Quit, sign-in start, sleep, many hours in the
-background, a second monitor at another scale, Windows 10. Whether the web
-app's Playwright tests can drive the shell is still to be tried (decision 23).
+The installer is tested on Windows in CI (`test/installer.ps1`, above). That
+script installs and uninstalls the app for whoever runs it, so it refuses to
+run elsewhere without `-Force`. Not covered there: the installer's pages, the
+box that deletes the tasks (both tried by hand under Wine), installing a
+missing WebView2 Runtime, SmartScreen, and an account without administrator
+rights, as CI's has them.
+
+Not automated yet: the rest of what the program does on Windows.
+
+The program was run by hand on Windows 11 in December 2026. It loaded the web
+app from disk with the secure context it needs; showed a reminder at its time
+and took it down when the task was completed; did not show one typed in for a
+time already past; closed to the notification area; showed the one copy when
+started again; and took Complete and open from a notification both while
+running and when Windows had to start it (driven through the toast activator as
+Windows does). Not yet tried by hand: the tray menu, Quit, sign-in start,
+sleep, many hours in the background, a second monitor at another scale, Windows
+10. Whether the web app's Playwright tests can drive the shell is still to be
+tried (decision 23).
 
 Trying the program by hand from WSL: the page can be inspected with
 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222` set on
@@ -119,7 +187,7 @@ npm run vendor    # refresh web/ from ../web-app
 
 Run that after the web app changes, then build. `npm test` fails if the copy
 is out of date. Then if the web app's icon changed, `tools/make-icon.sh`
-makes `res/app.ico` from it (with ImageMagick).
+makes `res/app.ico` and the installer's picture from it (with ImageMagick).
 
 The page learns of the shell through one module, `web-app/js/shell.js`, which
 does nothing in a browser. It lists the messages the two pass; there are no
@@ -158,6 +226,7 @@ not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
 | `src/com.h`, `src/util.h` | Small helpers: WebView2 callbacks, strings, time |
 | `src/compat/` | A header the Windows SDK spells differently from llvm-mingw |
 | `res/` | The icon, the manifest (per-monitor DPI, UTF-8, present-day controls) and version information |
+| `installer/` | The installer's NSIS script and picture |
 | `web/` | The copy of the web app. Do not edit; see above |
 | `tools/` | Downloading the SDK and compiler, copying the web app, making the icon, writing the third-party notices |
 | `notices/` | The MinGW-w64 runtime's notices, for `THIRD-PARTY-NOTICES.txt` |

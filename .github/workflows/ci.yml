@@ -5,13 +5,18 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # By release.yml, for the version being released.
+  workflow_call:
+    secrets:
+      SIBLINGS_TOKEN:
+        required: false
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 # The Windows app is cross-compiled on Linux (build.sh), so one Linux job
-# tests and builds it. web-app is not checked out there, so its check that
+# tests and builds it, and a Windows one then tries the installer it made. web-app is not checked out there, so its check that
 # web/ matches the web app is skipped; the web-copy job does that check.
 jobs:
   build:
@@ -31,6 +36,8 @@ jobs:
           key: deps-${{ hashFiles('tools/get-deps.sh') }}
       - run: ./tools/get-deps.sh
       - run: ./build.sh
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: ./installer.sh
       - uses: actions/upload-artifact@v7
         with:
           name: TodoAlternative-windows-x64
@@ -38,6 +45,26 @@ jobs:
             build/TodoAlternative.exe
             build/WebView2Loader.dll
             build/web/
+            build/THIRD-PARTY-NOTICES.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TodoAlternative-installer
+          path: dist/*.exe
+
+  # The one job that runs the app: it installs, upgrades and uninstalls it.
+  installer:
+    name: Installer on Windows
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: TodoAlternative-installer
+          path: dist
+      - shell: pwsh
+        run: ./test/installer.ps1 -Installer (Get-Item dist/*.exe).FullName
 
   web-copy:
     name: web/ matches the web app
