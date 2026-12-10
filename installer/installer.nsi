@@ -9,6 +9,10 @@
 ; the installer never touches and the uninstaller removes only if the user
 ; ticks the box for it (overview decision 23).
 ;
+; It has the program for both x64 and ARM64, and installs the one for the
+; computer it is run on. The installer itself is a 32-bit program, which
+; Windows runs on either.
+;
 ; Installing again, over any version, upgrades. /S installs or uninstalls
 ; without showing anything, as winget does, and /D=C:\folder (last, without
 ; quotes) installs somewhere else. The exit code is 0 if it worked.
@@ -82,6 +86,18 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 
 Var WasRunning
 
+; Put the program and its loader for this computer's processor in the current
+; output folder. Not ${RunningX64}, which is true of ARM64 too.
+!macro ExtractProgram
+  ${If} ${IsNativeARM64}
+    File "/oname=${EXE_NAME}" "${PROGRAMS}\arm64\${EXE_NAME}"
+    File "${BUILD}\arm64\WebView2Loader.dll"
+  ${Else}
+    File "/oname=${EXE_NAME}" "${PROGRAMS}\x64\${EXE_NAME}"
+    File "${BUILD}\x64\WebView2Loader.dll"
+  ${EndIf}
+!macroend
+
 ; Have a running copy of the app quit, with the program at PROGRAM. It may be
 ; a copy from another folder: only one runs at a time, whichever it is.
 !macro QuitApp PROGRAM
@@ -109,7 +125,7 @@ Var WasRunning
 Function .onInit
   SetShellVarContext current
   ${IfNot} ${AtLeastWin10}
-  ${OrIfNot} ${RunningX64}
+  ${OrIfNot} ${RunningX64}  ; or ARM64
     MessageBox MB_OK|MB_ICONSTOP "${NAME} needs 64-bit Windows 10 or later." /SD IDOK
     SetErrorLevel 2
     Quit
@@ -153,8 +169,7 @@ Section
   ; yet, or one that cannot.
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
-  File "/oname=${EXE_NAME}" "${EXE}"
-  File "${BUILD}\WebView2Loader.dll"
+  !insertmacro ExtractProgram
   !insertmacro QuitApp "$PLUGINSDIR\${EXE_NAME}"
 
   Call InstallWebView2
@@ -166,10 +181,9 @@ Section
   ${EndIf}
   ClearErrors
   SetOutPath "$INSTDIR"
-  File "/oname=${EXE_NAME}" "${EXE}"
-  File "${BUILD}\WebView2Loader.dll"
-  File "${BUILD}\THIRD-PARTY-NOTICES.txt"
-  File /r "${BUILD}\web"
+  !insertmacro ExtractProgram
+  File "${BUILD}\x64\THIRD-PARTY-NOTICES.txt"  ; these are the same for both
+  File /r "${BUILD}\x64\web"
   WriteUninstaller "$INSTDIR\uninstall.exe"
   ${If} ${Errors}
     MessageBox MB_OK|MB_ICONSTOP "${NAME}'s files could not be written to $INSTDIR." /SD IDOK

@@ -46,14 +46,15 @@ and `xz`:
 
 ```sh
 ./tools/get-deps.sh   # once: the WebView2 SDK and the compiler, into .deps/
-./build.sh            # build/TodoAlternative.exe
+./build.sh            # build/x64/ and build/arm64/
 ```
 
-`build/` is then the whole app: `TodoAlternative.exe`, `WebView2Loader.dll`
-(Microsoft's, from the SDK, meant to be shipped with apps), `web/` and
-`THIRD-PARTY-NOTICES.txt`. Copy
-the folder anywhere on a Windows machine and run the program. From WSL, copy
-it under `/mnt/c/` first. The versions of the SDK and the compiler are fixed
+Each of those folders is then the whole app, for PCs with Intel or AMD
+processors (x64) and with ARM ones: `TodoAlternative.exe`,
+`WebView2Loader.dll` (Microsoft's, from the SDK, meant to be shipped with
+apps), `web/` and `THIRD-PARTY-NOTICES.txt`. Copy the right one anywhere on a
+Windows machine and run the program. From WSL, copy it under `/mnt/c/` first.
+`./build.sh x64` builds only that one. The versions of the SDK and the compiler are fixed
 in `tools/get-deps.sh`, with each download's checksum.
 
 `THIRD-PARTY-NOTICES.txt` (written by `tools/notices.sh`) has the notices of
@@ -86,7 +87,9 @@ sudo apt install nsis   # once: 3.08 or later
 It is made with [NSIS](https://nsis.sourceforge.io/), from
 `installer/installer.nsi`. It installs for the current user, in
 `%LOCALAPPDATA%\Programs\Todo Alternative`, so it needs no administrator
-rights, and adds a Start menu shortcut and an entry in Installed apps.
+rights, and adds a Start menu shortcut and an entry in Installed apps. There
+is one installer, with the program for both x64 and ARM64 in it: it installs
+the one for the computer it is run on.
 
 - Installing over an older version upgrades it. A running copy is first asked
   to quit (`TodoAlternative.exe --quit`), which lets it finish writing. If it
@@ -101,15 +104,15 @@ rights, and adds a Start menu shortcut and an entry in Installed apps.
   code is 0 if it worked.
 
 To sign, set `SIGN` to a program that signs the one file it is given, in
-place; `installer.sh` runs it for the program, the uninstaller and the
+place; `installer.sh` runs it for both programs, the uninstaller and the
 installer. Nothing is signed yet (issue #3).
 
 ### In CI
 
 | Job | What |
 |---|---|
-| Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build and the installer. |
-| Installer on Windows | Runs `test/installer.ps1` with the installer just built: installs, starts the app and waits for its page, upgrades and uninstalls it while it runs, installs again, and checks that a task added on the way is still there. |
+| Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build, for x64 and ARM64, and the installer. |
+| Installer on Windows | On an x64 machine (Windows Server) and an ARM64 one (Windows 11), runs `test/installer.ps1` with the installer just built: installs, checks that the program is the one for the processor, starts the app and waits for its page, upgrades and uninstalls it while it runs, installs again, and checks that a task added on the way is still there. |
 | web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. `web-app` is private, so this needs a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read the contents of `web-app`. Without it the job still passes, with a warning that the check was left out. |
 
 ### Releasing
