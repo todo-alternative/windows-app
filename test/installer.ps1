@@ -117,9 +117,20 @@ function InPage($expression) {
 function WaitForPage { $null = WaitFor 'the page has loaded' { InPage '!!(window.chrome?.webview && window.__todo)' } }
 function HasTask { InPage "JSON.stringify(window.__todo.store.exportData()).includes('$task')" }
 
+# The processor a program is for, from its header.
+function ProcessorOf($file) {
+  $bytes = [IO.File]::ReadAllBytes($file)
+  $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3c) + 4)
+  switch ($machine) { 0x8664 { 'X64' } 0xaa64 { 'Arm64' } default { "unknown ($machine)" } }
+}
+
 function CheckInstalled {
   foreach ($file in 'TodoAlternative.exe', 'WebView2Loader.dll', 'THIRD-PARTY-NOTICES.txt', 'uninstall.exe', 'web\index.html') {
     Check (Test-Path "$program\$file") "$file is installed"
+  }
+  $processor = "$([Runtime.InteropServices.RuntimeInformation]::OSArchitecture)"
+  foreach ($file in 'TodoAlternative.exe', 'WebView2Loader.dll') {
+    Check ((ProcessorOf "$program\$file") -eq $processor) "$file is the one for this computer, $processor"
   }
   $entry = Get-ItemProperty $uninstallKey
   $version = (Get-Item $exe).VersionInfo.ProductVersion

@@ -16,8 +16,9 @@ concurrency:
   cancel-in-progress: true
 
 # The Windows app is cross-compiled on Linux (build.sh), so one Linux job
-# tests and builds it, and a Windows one then tries the installer it made. web-app is not checked out there, so its check that
-# web/ matches the web app is skipped; the web-copy job does that check.
+# tests and builds it, and Windows ones then try the installer it made. web-app
+# is not checked out in the first, so its check that web/ matches the web app
+# is skipped; the web-copy job does that check.
 jobs:
   build:
     name: Test and build
@@ -41,21 +42,30 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: TodoAlternative-windows-x64
-          path: |
-            build/TodoAlternative.exe
-            build/WebView2Loader.dll
-            build/web/
-            build/THIRD-PARTY-NOTICES.txt
+          path: build/x64/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TodoAlternative-windows-arm64
+          path: build/arm64/
       - uses: actions/upload-artifact@v7
         with:
           name: TodoAlternative-installer
           path: dist/*.exe
 
-  # The one job that runs the app: it installs, upgrades and uninstalls it.
+  # The jobs that run the app: they install, upgrade and uninstall it, on each
+  # kind of processor it is built for.
   installer:
-    name: Installer on Windows
+    name: Installer on Windows (${{ matrix.processor }})
     needs: build
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - processor: x64
+            runner: windows-latest
+          - processor: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

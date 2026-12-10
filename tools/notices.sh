@@ -1,6 +1,7 @@
 #!/bin/sh
-# Writes build/THIRD-PARTY-NOTICES.txt: the notices of the code from others
-# that the built app contains (overview decision 28). Run by build.sh.
+# Writes the file it is given, a THIRD-PARTY-NOTICES.txt: the notices of the
+# code from others that the built app contains (overview decision 28), which
+# is the same for every processor. Run by build.sh.
 #
 #   WebView2Loader.dll        Microsoft's BSD-style license, from the SDK
 #   TodoAlternative.exe       LLVM's C++ runtime (libc++, libc++abi, libunwind,
@@ -18,6 +19,7 @@
 # its notice here too.
 set -eu
 cd "$(dirname "$0")/.."
+OUT=${1:?which file to write}
 
 WEBVIEW2=.deps/webview2/LICENSE.txt
 LLVM=.deps/llvm-mingw/LICENSE.TXT
@@ -37,4 +39,4 @@ section() { # title file
   section "WebView2Loader.dll: Microsoft WebView2 SDK $(cat .deps/webview2/.version)" "$WEBVIEW2"
   section "TodoAlternative.exe: LLVM's C++ runtime (llvm-mingw $(cat .deps/llvm-mingw/.version))" "$LLVM"
   section "TodoAlternative.exe: the MinGW-w64 runtime" notices/mingw-w64-runtime.txt
-} > build/THIRD-PARTY-NOTICES.txt
+} > "$OUT"
