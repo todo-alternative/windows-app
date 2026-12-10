@@ -1,0 +1,75 @@
+name: Release
+
+# Pushing a tag such as v1.2.3 builds and tests that version as CI does, and
+# publishes its installer as a release of todo-alternative/releases, the
+# repository that holds the downloads (README, "Releasing").
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  RELEASES: todo-alternative/releases
+
+jobs:
+  # What would stop the release, found before spending time on the build.
+  check:
+    name: Ready to release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version in package.json
+        run: |
+          version=$(./tools/version.sh)
+          [ "$TAG" = "v$version" ] || { echo "::error::The tag is $TAG but package.json has $version"; exit 1; }
+          ./tools/release-notes.sh "$version"
+      - name: The releases repository can be reached, and does not have it yet
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::error::There is no RELEASES_TOKEN secret to publish with"; exit 1; }
+          gh api "repos/$RELEASES" --silent
+          if gh release view "windows-$TAG" --repo "$RELEASES" >/dev/null 2>&1; then
+            echo "::error::$RELEASES already has windows-$TAG. A release is not replaced: make a new version"
+            exit 1
+          fi
+
+  build:
+    needs: check
+    uses: ./.github/workflows/ci.yml
+    secrets:
+      SIBLINGS_TOKEN: ${{ secrets.SIBLINGS_TOKEN }}
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      # The very file the Windows job tested.
+      - uses: actions/download-artifact@v8
+        with:
+          name: TodoAlternative-installer
+          path: dist
+      - name: Publish the installer and its checksum
+        run: |
+          version=$(./tools/version.sh)
+          installer="TodoAlternative-Setup-$version.exe"
+          (cd dist && sha256sum "$installer" > "$installer.sha256")
+          {
+            ./tools/release-notes.sh "$version"
+            printf '\nThis build is not signed, so Windows warns about it when it is run.\n'
+          } > notes.md
+          # A pre-release until the installer is signed (issue #3); then
+          # --prerelease and the line about it above both go.
+          gh release create "windows-$TAG" --repo "$RELEASES" --prerelease \
+            --title "Windows $version" --notes-file notes.md \
+            "dist/$installer" "dist/$installer.sha256"

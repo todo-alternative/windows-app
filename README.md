@@ -35,7 +35,7 @@ this way is [decision 23](../overview/docs/decisions.md); start with the
   light or dark setting, links opening in the user's browser, and none of a
   browser's own keys (F5, Ctrl+P) or menu items (Back, Print, Inspect).
 
-Not yet: code signing, published releases, or the shell keeping the sync keys in
+Not yet: code signing, a public release, or the shell keeping the sync keys in
 Windows' own key storage (decision 23 lists these).
 
 ## Building
@@ -111,6 +111,32 @@ installer. Nothing is signed yet (issue #3).
 | Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build and the installer. |
 | Installer on Windows | Runs `test/installer.ps1` with the installer just built: installs, starts the app and waits for its page, upgrades and uninstalls it while it runs, installs again, and checks that a task added on the way is still there. |
 | web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. `web-app` is private, so this needs a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read the contents of `web-app`. Without it the job still passes, with a warning that the check was left out. |
+
+### Releasing
+
+Releases are published in [releases](https://github.com/todo-alternative/releases),
+a repository with nothing but downloads, as this one is private.
+
+1. Set the version in `package.json`, and write what is new under a heading
+   for it in `CHANGELOG.md`. That becomes the release's notes, so write it for
+   the people who use the app. Merge both to `main`.
+2. Tag that commit with the version and push the tag:
+
+   ```sh
+   git tag v1.2.3 && git push origin v1.2.3
+   ```
+
+`.github/workflows/release.yml` then checks that the tag, the version and the
+notes agree, runs all of CI, and publishes the installer that CI tested, with
+its SHA-256 checksum, as `windows-v1.2.3` (other platforms' downloads may come
+to share the repository). A release is never replaced: if something is wrong
+with one, release another version.
+
+Until the installer is signed (issue #3) these are marked as pre-releases, for
+internal testing.
+
+It needs a secret, `RELEASES_TOKEN`: a fine-grained token with read and write
+access to the contents of `releases`, and to nothing else.
 
 ## Tests
 

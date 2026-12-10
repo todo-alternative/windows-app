@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # By release.yml, for the version being released.
+  workflow_call:
+    secrets:
+      SIBLINGS_TOKEN:
+        required: false
 
 concurrency:
   group: ci-${{ github.ref }}
