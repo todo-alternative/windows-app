@@ -322,15 +322,18 @@ void onPageMessage(const std::string& text) {
   }
 }
 
-// The browser's own menu items that make no sense in an app.
-void trimContextMenu(ICoreWebView2ContextMenuRequestedEventArgs* args) {
+// The browser's own menu items that make no sense in an app, from `items`
+// and from the submenus in it (Edge puts Share under "More tools"). A submenu
+// left with nothing in it goes too. `ourLink`: the menu is for a link to one
+// of the app's own pages (a task row is one), whose address means nothing
+// outside the app, so it is not offered for copying. Returns how many items
+// are left.
+UINT32 trimMenuItems(ICoreWebView2ContextMenuItemCollection* items, bool ourLink) {
   static const wchar_t* const kDrop[] = {
       L"back", L"forward", L"reload", L"saveAs", L"print", L"createQrCode", L"share", L"webCapture",
       L"copyLinkToHighlight", L"openLinkInNewWindow", L"saveLinkAs", L"saveImageAs", L"saveMediaAs",
       L"copyImageLocation", L"inspectElement",
   };
-  ComPtr<ICoreWebView2ContextMenuItemCollection> items;
-  if (FAILED(args->get_MenuItems(&items))) return;
   UINT32 count = 0;
   items->get_Count(&count);
   for (UINT32 i = count; i-- > 0;) {
@@ -340,6 +343,12 @@ void trimContextMenu(ICoreWebView2ContextMenuRequestedEventArgs* args) {
     item->get_Name(name.put());
     bool drop = std::any_of(std::begin(kDrop), std::end(kDrop), [&](const wchar_t* d) { return wcscmp(d, name.get()) == 0; });
     if (wcscmp(name.get(), L"inspectElement") == 0 && g.devtools) drop = false;
+    if (wcscmp(name.get(), L"copyLinkLocation") == 0 && ourLink) drop = true;
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND kind;
+    if (!drop && SUCCEEDED(item->get_Kind(&kind)) && kind == COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SUBMENU) {
+      ComPtr<ICoreWebView2ContextMenuItemCollection> children;
+      if (SUCCEEDED(item->get_Children(&children)) && children) drop = trimMenuItems(children.Get(), ourLink) == 0;
+    }
     if (drop) items->RemoveValueAtIndex(i);
   }
   // Separators left at either end, or two together, once items are gone.
@@ -359,8 +368,23 @@ void trimContextMenu(ICoreWebView2ContextMenuRequestedEventArgs* args) {
     previous = kind;
     ++i;
   }
+  return count;
+}
+
+void trimContextMenu(ICoreWebView2ContextMenuRequestedEventArgs* args) {
+  bool ourLink = false;
+  ComPtr<ICoreWebView2ContextMenuTarget> target;
+  BOOL hasLink = FALSE;
+  if (SUCCEEDED(args->get_ContextMenuTarget(&target)) && target && SUCCEEDED(target->get_HasLinkUri(&hasLink)) &&
+      hasLink) {
+    CoString link;
+    target->get_LinkUri(link.put());
+    ourLink = isOurs(link.get());
+  }
+  ComPtr<ICoreWebView2ContextMenuItemCollection> items;
+  if (FAILED(args->get_MenuItems(&items))) return;
   // An empty menu is not shown at all.
-  if (count == 0) args->put_Handled(TRUE);
+  if (trimMenuItems(items.Get(), ourLink) == 0) args->put_Handled(TRUE);
 }
 
 void configureWebView() {
