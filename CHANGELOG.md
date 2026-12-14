@@ -4,6 +4,10 @@ What is new in each version of the Windows app, for the people who use it.
 The section for a version becomes the notes of its release, so a version
 needs one here before it is tagged (README, "Releasing").
 
+## 0.3.0
+
+- Remove right-click menu
+
 ## 0.2.0
 
 - Runs natively on Windows computers with ARM processors. There is still one
