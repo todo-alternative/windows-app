@@ -1,5 +1,5 @@
 // Drag and drop: tasks can be dragged to reorder them or onto a list in the
-// sidebar, and lists can be dragged to reorder them.
+// sidebar, and lists and groups of lists can be dragged to arrange them.
 //
 // With a mouse this is the browser's own drag and drop. Touch screens mostly
 // do not start that, and a long press brings up the browser's menu instead,
@@ -9,12 +9,21 @@
 
 export const TASK_TYPE = 'application/x-todo-alternative-task';
 export const LIST_TYPE = 'application/x-todo-alternative-list';
-const TYPES = [TASK_TYPE, LIST_TYPE];
+export const GROUP_TYPE = 'application/x-todo-alternative-group';
+const TYPES = [TASK_TYPE, LIST_TYPE, GROUP_TYPE];
 
 // Whether a point is over the top or the bottom half of an element.
 export function dropSide(clientY, el) {
   const rect = el.getBoundingClientRect();
   return clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+}
+
+// For an element that takes drops into it as well: the edges are before and
+// after it, and the middle is into it.
+export function dropThird(clientY, el) {
+  const rect = el.getBoundingClientRect();
+  const at = (clientY - rect.top) / rect.height;
+  return at < 0.3 ? 'before' : at > 0.7 ? 'after' : 'into';
 }
 
 const MARKS = ['drop-before', 'drop-after', 'drop-into'];
@@ -80,15 +89,15 @@ function touchTarget(type, x, y) {
 
 // ---- drag sources
 
-// The rows of `el` that canDrag(li) allows can be dragged, as `type`.
-export function dragSource(el, type, canDrag) {
+// The rows of `el` that canDrag(li) allows can be dragged, as typeOf(li).
+export function dragSource(el, typeOf, canDrag) {
   el.addEventListener('dragstart', (e) => {
     const li = rowIn(el, e.target);
     if (!li) return;
     // A browser that starts its own drag from a long press: the touch drag
     // below has that press.
     if (press) { e.preventDefault(); return; }
-    e.dataTransfer.setData(type, li.dataset.id);
+    e.dataTransfer.setData(typeOf(li), li.dataset.id);
     e.dataTransfer.effectAllowed = 'move';
     li.classList.add('dragging');
   });
@@ -112,7 +121,7 @@ export function dragSource(el, type, canDrag) {
     if (press) { if (!press.lifted) endPress(); return; }
     const li = rowIn(el, e.target);
     if (e.touches.length !== 1 || !li || !canDrag(li) || e.target.closest('input, textarea')) return;
-    startPress(type, li, e.target, e.touches[0]);
+    startPress(typeOf(li), li, e.target, e.touches[0]);
   }, { passive: true });
   // Holding a row brings up the browser's menu (as a right click would).
   el.addEventListener('contextmenu', (e) => {

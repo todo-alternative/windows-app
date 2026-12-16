@@ -1,7 +1,7 @@
 // The "Import from Microsoft To Do" part of the Your data dialog.
 
-import { importMsTodo, summarizeMsTodoDump, addDays, MSTODO_DUMP_SNIPPET } from '@todo-alternative/store';
-import { $, setText } from './dom.js';
+import { importMsTodo, listMsTodoAccounts, addDays, localDate, MSTODO_DUMP_SNIPPET } from '@todo-alternative/store';
+import { $, h, setText } from './dom.js';
 import { formatDate } from './format.js';
 
 const count = (n, one, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
@@ -10,14 +10,15 @@ const series = (items) => (items.length < 2 ? items.join('') : `${items.slice(0,
 
 // What an import did, in words.
 export function describeImport(r) {
-  const added = r.lists.added + r.tasks.added + r.steps.added;
-  const existing = r.lists.existing + r.tasks.existing + r.steps.existing;
+  const added = r.groups.added + r.lists.added + r.tasks.added + r.steps.added;
+  const existing = r.groups.existing + r.lists.existing + r.tasks.existing + r.steps.existing;
   const parts = [];
   if (!added) {
     parts.push(existing ? 'Nothing new: everything in that file is already here.' : 'There was nothing in that file to import.');
   } else {
     const what = [count(r.tasks.added, 'task')];
     if (r.lists.added) what.unshift(count(r.lists.added, 'list'));
+    if (r.groups.added) what.unshift(count(r.groups.added, 'group'));
     if (r.steps.added) what.push(count(r.steps.added, 'step'));
     parts.push(`Imported ${series(what)}.`);
     if (existing) parts.push(`${count(existing, 'item')} already here ${existing === 1 ? 'was' : 'were'} left as ${existing === 1 ? 'it is' : 'they are'}.`);
@@ -40,12 +41,28 @@ export function describeImport(r) {
 export function createMsImportUi({ store }) {
   const options = $('ms-options');
   const result = $('ms-result');
+  const account = options.elements.account;
   let dump = null;
+  let accounts = []; // in the dump: see listMsTodoAccounts
 
   const reset = () => {
     dump = null;
     options.hidden = true;
     options.reset();
+  };
+
+  // What the chosen account has in it.
+  const showSummary = () => {
+    const s = accounts.find((a) => a.id === account.value);
+    const span = s.completed && s.oldestCompleted ? `, going back to ${formatDate(s.oldestCompleted, store.today())}` : '';
+    setText($('ms-summary'), `${accounts.length > 1 ? 'This account' : 'This file'} has ${count(s.lists, 'list')}, ${count(s.open, 'open task')} and ${count(s.completed, 'completed task')}${span}. Open tasks are always imported.`);
+  };
+  account.addEventListener('change', showSummary);
+
+  // To Do does not say whose an account is: go by what is in it.
+  const describeAccount = (a) => {
+    const changed = a.lastChanged === null ? '' : `, last changed ${formatDate(localDate(a.lastChanged), store.today())}`;
+    return `${count(a.lists, 'list')}, ${count(a.open + a.completed, 'task')}${changed}`;
   };
 
   $('ms-snippet').value = MSTODO_DUMP_SNIPPET;
@@ -67,11 +84,12 @@ export function createMsImportUi({ store }) {
     setText(result, '');
     try {
       const data = JSON.parse(await file.text());
-      const s = summarizeMsTodoDump(data);
+      accounts = listMsTodoAccounts(data);
+      if (!accounts.length) throw new Error('This is not a Microsoft To Do export file');
       dump = data;
-      const today = store.today();
-      const span = s.completed && s.oldestCompleted ? `, going back to ${formatDate(s.oldestCompleted, today)}` : '';
-      setText($('ms-summary'), `This file has ${count(s.lists, 'list')}, ${count(s.open, 'open task')} and ${count(s.completed, 'completed task')}${span}. Open tasks are always imported.`);
+      account.replaceChildren(...accounts.map((a) => h('option', { value: a.id }, describeAccount(a))));
+      $('ms-account-part').hidden = accounts.length < 2;
+      showSummary();
       options.hidden = false;
     } catch (err) {
       setText(result, err instanceof SyntaxError ? 'Could not read that file: it is not a Microsoft To Do export file.' : `Could not read that file: ${err.message}`);
@@ -88,7 +106,7 @@ export function createMsImportUi({ store }) {
     const button = options.querySelector('[type="submit"]');
     button.disabled = true;
     try {
-      setText(result, describeImport(await importMsTodo(store, dump, { completedSince })));
+      setText(result, describeImport(await importMsTodo(store, dump, { account: account.value, completedSince })));
       reset();
     } catch (err) {
       setText(result, `Could not import: ${err.message}`);

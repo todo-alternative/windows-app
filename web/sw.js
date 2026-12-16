@@ -23,6 +23,7 @@ const ASSETS = [
   'js/dnd.js',
   'js/dom.js',
   'js/format.js',
+  'js/groups.js',
   'js/icons.js',
   'js/main.js',
   'js/msimport.js',
