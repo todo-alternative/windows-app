@@ -1,0 +1,40 @@
+name: Installer test
+
+# Installs, upgrades and uninstalls the app with an installer that the same run
+# made, on each kind of processor it is built for. Called by ci.yml for the
+# installer it builds and by release.yml for the signed one.
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: The artifact with the installer in it
+        type: string
+        required: true
+      publisher:
+        description: Who must have signed it; if empty, signatures are not checked
+        type: string
+        default: ''
+
+jobs:
+  test:
+    name: ${{ matrix.processor }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - processor: x64
+            runner: windows-latest
+          - processor: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: dist
+      - shell: pwsh
+        env:
+          PUBLISHER: ${{ inputs.publisher }}
+        run: ./test/installer.ps1 -Installer (Get-Item dist/*.exe).FullName -Publisher $env:PUBLISHER

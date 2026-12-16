@@ -3,6 +3,8 @@
 #   .deps/webview2/       the WebView2 SDK (Microsoft.Web.WebView2 from NuGet)
 #   .deps/llvm-mingw/     a clang toolchain for Windows, for building from
 #                         Linux or WSL (skipped with --sdk-only)
+#   .deps/jsign.jar       what tools/sign.sh signs with, which needs Java (only
+#                         with --jsign, which downloads nothing else)
 # Versions are pinned, and each download is checked against its SHA-256.
 set -eu
 cd "$(dirname "$0")/.."
@@ -11,6 +13,8 @@ WEBVIEW2_VERSION=1.0.4370.26
 WEBVIEW2_SHA256=1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4
 LLVM_MINGW_VERSION=20261202
 LLVM_MINGW_SHA256=a6e2251b0e80035795726afe6b8f5be7c095826ff28434188ce18c4b82f0802b
+JSIGN_VERSION=7.7
+JSIGN_SHA256=61045bff112a523422fc0a8aa90b45c3606666608ad07b180809adc25dea4db1
 
 fetch() { # url file sha256
   if [ ! -f "$2" ]; then
@@ -22,6 +26,10 @@ fetch() { # url file sha256
 }
 
 mkdir -p .deps
+if [ "${1:-}" = "--jsign" ]; then
+  fetch "https://github.com/ebourg/jsign/releases/download/$JSIGN_VERSION/jsign-$JSIGN_VERSION.jar" .deps/jsign.jar "$JSIGN_SHA256"
+  exit 0
+fi
 if [ ! -f .deps/webview2/.version ] || [ "$(cat .deps/webview2/.version)" != "$WEBVIEW2_VERSION" ]; then
   fetch "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$WEBVIEW2_VERSION/microsoft.web.webview2.$WEBVIEW2_VERSION.nupkg" \
     .deps/webview2.nupkg "$WEBVIEW2_SHA256"

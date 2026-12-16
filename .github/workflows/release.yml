@@ -1,7 +1,7 @@
 name: Release
 
 # Pushing a tag such as v1.2.3 builds and tests that version as CI does, and
-# publishes its installer as a release of todo-alternative/releases, the
+# publishes its installer, signed, as a release of todo-alternative/releases, the
 # repository that holds the downloads (README, "Releasing").
 on:
   push:
@@ -12,6 +12,13 @@ permissions:
 
 env:
   RELEASES: todo-alternative/releases
+  # What to sign with (README, "Signing"). None of these is secret: what allows
+  # signing is being the sign job below.
+  AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  SIGNING_ENDPOINT: ${{ vars.SIGNING_ENDPOINT }}
+  SIGNING_ACCOUNT: ${{ vars.SIGNING_ACCOUNT }}
+  SIGNING_PROFILE: ${{ vars.SIGNING_PROFILE }}
 
 jobs:
   # What would stop the release, found before spending time on the build.
@@ -29,6 +36,11 @@ jobs:
           version=$(./tools/version.sh)
           [ "$TAG" = "v$version" ] || { echo "::error::The tag is $TAG but package.json has $version"; exit 1; }
           ./tools/release-notes.sh "$version"
+      - name: It is known what to sign with
+        run: |
+          for name in AZURE_CLIENT_ID AZURE_TENANT_ID SIGNING_ENDPOINT SIGNING_ACCOUNT SIGNING_PROFILE; do
+            [ -n "$(printenv "$name")" ] || { echo "::error::There is no $name variable to sign with"; exit 1; }
+          done
       - name: The releases repository can be reached, and does not have it yet
         run: |
           [ -n "$GH_TOKEN" ] || { echo "::error::There is no RELEASES_TOKEN secret to publish with"; exit 1; }
@@ -44,9 +56,59 @@ jobs:
     secrets:
       SIBLINGS_TOKEN: ${{ secrets.SIBLINGS_TOKEN }}
 
+  # Makes the installer again from the programs that were built and tested, as
+  # they and the uninstaller have to be signed before they go into it.
+  #
+  # The only job that can sign. Azure accepts it for its environment, which
+  # only v* tags can use. Its actions are pinned to commits, so that nobody
+  # else can change what runs here.
+  sign:
+    name: Sign
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: TodoAlternative-windows-x64
+          path: build/x64
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: TodoAlternative-windows-arm64
+          path: build/arm64
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: ./tools/get-deps.sh --jsign
+      # Last, as the login has to be used within minutes.
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - run: SIGN="$PWD/tools/sign.sh" ./installer.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: TodoAlternative-installer-signed
+          path: dist/*.exe
+          if-no-files-found: error
+
+  test-signed:
+    name: Signed installer on Windows
+    needs: sign
+    uses: ./.github/workflows/installer-test.yml
+    with:
+      artifact: TodoAlternative-installer-signed
+      publisher: BOZEMAN PASS INCORPORATED
+
   publish:
     name: Publish
-    needs: build
+    needs: test-signed
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -54,22 +116,17 @@ jobs:
       GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
     steps:
       - uses: actions/checkout@v7
-      # The very file the Windows job tested.
+      # The very file the Windows jobs tested.
       - uses: actions/download-artifact@v8
         with:
-          name: TodoAlternative-installer
+          name: TodoAlternative-installer-signed
           path: dist
       - name: Publish the installer and its checksum
         run: |
           version=$(./tools/version.sh)
           installer="TodoAlternative-Setup-$version.exe"
           (cd dist && sha256sum "$installer" > "$installer.sha256")
-          {
-            ./tools/release-notes.sh "$version"
-            printf '\nThis build is not signed, so Windows warns about it when it is run.\n'
-          } > notes.md
-          # A pre-release until the installer is signed (issue #3); then
-          # --prerelease and the line about it above both go.
-          gh release create "windows-$TAG" --repo "$RELEASES" --prerelease \
+          ./tools/release-notes.sh "$version" > notes.md
+          gh release create "windows-$TAG" --repo "$RELEASES" \
             --title "Windows $version" --notes-file notes.md \
             "dist/$installer" "dist/$installer.sha256"
