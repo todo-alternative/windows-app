@@ -35,7 +35,7 @@ this way is [decision 23](../overview/docs/decisions.md); start with the
   light or dark setting, links opening in the user's browser, and none of a
   browser's own keys (F5, Ctrl+P) or menu items (Back, Print, Inspect).
 
-Not yet: code signing, a public release, or the shell keeping the sync keys in
+Not yet: a public release, or the shell keeping the sync keys in
 Windows' own key storage (decision 23 lists these).
 
 ## Building
@@ -105,7 +105,8 @@ the one for the computer it is run on.
 
 To sign, set `SIGN` to a program that signs the one file it is given, in
 place; `installer.sh` runs it for both programs, the uninstaller and the
-installer. Nothing is signed yet (issue #3).
+installer. `tools/sign.sh` is that program for releases ("Signing", below);
+other builds are not signed.
 
 ### In CI
 
@@ -130,16 +131,43 @@ a repository with nothing but downloads, as this one is private.
    ```
 
 `.github/workflows/release.yml` then checks that the tag, the version and the
-notes agree, runs all of CI, and publishes the installer that CI tested, with
-its SHA-256 checksum, as `windows-v1.2.3` (other platforms' downloads may come
+notes agree, runs all of CI, makes a signed installer from the programs CI
+built, tests that one on Windows too, and publishes it with its SHA-256
+checksum, as `windows-v1.2.3` (other platforms' downloads may come
 to share the repository). A release is never replaced: if something is wrong
 with one, release another version.
 
-Until the installer is signed (issue #3) these are marked as pre-releases, for
-internal testing.
-
 It needs a secret, `RELEASES_TOKEN`: a fine-grained token with read and write
 access to the contents of `releases`, and to nothing else.
+
+### Signing
+
+Releases are signed as BOZEMAN PASS INCORPORATED with Azure Artifact Signing,
+by [jsign](https://ebourg.github.io/jsign/) (`tools/sign.sh`). The key never
+leaves Azure, and there is no secret for it in GitHub: Azure trusts the `sign`
+job of `release.yml` by its environment, `release`. So whoever can push a `v*`
+tag can sign, and these settings are what limits that:
+
+- In GitHub, the environment `release`, which only tags `v*` can deploy to.
+  Make it before the first release: GitHub would otherwise create it without
+  that limit. A ruleset limits who can make `v*` tags.
+- In Azure, an identity for this alone, without a client secret. Its only role
+  is "Artifact Signing Certificate Profile Signer", on the one certificate
+  profile. Its federated credential has the issuer
+  `https://token.actions.githubusercontent.com`, the audience
+  `api://AzureADTokenExchange`, and the subject
+  `repo:todo-alternative@360919160/windows-app@1484888608:environment:release`.
+- In GitHub, these repository variables, none of them secret:
+  `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` (of that identity),
+  `SIGNING_ENDPOINT` (such as `eus.codesigning.azure.net`, for the account's
+  region), `SIGNING_ACCOUNT` and `SIGNING_PROFILE`.
+
+If something is signed that should not have been, revoke its certificate in
+the Azure portal, under the certificate profile. Each lasts 3 days, so that
+affects only what was signed around then.
+
+Windows can still warn about a new release: SmartScreen trusts a publisher
+only after enough people have installed its programs.
 
 ## Tests
 

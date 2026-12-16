@@ -4,11 +4,15 @@
 #
 #   pwsh test/installer.ps1 -Installer dist\TodoAlternative-Setup-0.1.0.exe
 #
+# With -Publisher it also checks that the installer, the program and the
+# uninstaller are signed by that name, as a release's are.
+#
 # It is for CI, on a machine that is thrown away. It installs and uninstalls
 # the app for the current user and adds a task to that user's own, so
 # elsewhere it does nothing unless given -Force.
 param(
   [Parameter(Mandatory)] [string] $Installer,
+  [string] $Publisher,
   [switch] $Force
 )
 $ErrorActionPreference = 'Stop'
@@ -124,6 +128,18 @@ function ProcessorOf($file) {
   switch ($machine) { 0x8664 { 'X64' } 0xaa64 { 'Arm64' } default { "unknown ($machine)" } }
 }
 
+# Timestamped too, as the certificate is only valid for days and the signature
+# would be no longer than that.
+function CheckSigned($file) {
+  if (-not $Publisher) { return }
+  $leaf = Split-Path $file -Leaf
+  $signature = Get-AuthenticodeSignature $file
+  Check ($signature.Status -eq 'Valid') "$leaf has a valid signature ($($signature.Status): $($signature.StatusMessage))"
+  $signer = $signature.SignerCertificate.GetNameInfo('SimpleName', $false)
+  Check ($signer -ceq $Publisher) "$leaf is signed by $Publisher (it is by $signer)"
+  Check $signature.TimeStamperCertificate "$leaf's signature is timestamped"
+}
+
 function CheckInstalled {
   foreach ($file in 'TodoAlternative.exe', 'WebView2Loader.dll', 'THIRD-PARTY-NOTICES.txt', 'uninstall.exe', 'web\index.html') {
     Check (Test-Path "$program\$file") "$file is installed"
@@ -132,6 +148,8 @@ function CheckInstalled {
   foreach ($file in 'TodoAlternative.exe', 'WebView2Loader.dll') {
     Check ((ProcessorOf "$program\$file") -eq $processor) "$file is the one for this computer, $processor"
   }
+  CheckSigned $exe
+  CheckSigned "$program\uninstall.exe"
   $entry = Get-ItemProperty $uninstallKey
   $version = (Get-Item $exe).VersionInfo.ProductVersion
   Check ($entry.DisplayName -eq $name) 'it is in Installed apps'
@@ -162,6 +180,8 @@ try {
   }
 
   Check (-not (Test-Path $program) -and -not (AppProcess)) 'the app is not here to begin with'
+
+  CheckSigned $Installer
 
   Step 'Install'
   Check ((Run $Installer '/S') -eq 0) 'the installer succeeded'

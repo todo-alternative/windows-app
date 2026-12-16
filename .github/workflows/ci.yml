@@ -31,7 +31,10 @@ jobs:
           node-version: lts/*
           package-manager-cache: false
       - run: npm test
+      # Not for a release: get-deps.sh checks what it downloads, but not what
+      # is already there.
       - uses: actions/cache@v6
+        if: "!startsWith(github.ref, 'refs/tags/')"
         with:
           path: .deps
           key: deps-${{ hashFiles('tools/get-deps.sh') }}
@@ -52,29 +55,13 @@ jobs:
           name: TodoAlternative-installer
           path: dist/*.exe
 
-  # The jobs that run the app: they install, upgrade and uninstall it, on each
-  # kind of processor it is built for.
+  # The jobs that run the app: they install, upgrade and uninstall it.
   installer:
-    name: Installer on Windows (${{ matrix.processor }})
+    name: Installer on Windows
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - processor: x64
-            runner: windows-latest
-          - processor: arm64
-            runner: windows-11-arm
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: TodoAlternative-installer
-          path: dist
-      - shell: pwsh
-        run: ./test/installer.ps1 -Installer (Get-Item dist/*.exe).FullName
+    uses: ./.github/workflows/installer-test.yml
+    with:
+      artifact: TodoAlternative-installer
 
   web-copy:
     name: web/ matches the web app
