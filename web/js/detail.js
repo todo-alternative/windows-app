@@ -262,11 +262,12 @@ export function createDetail({ store, onMoved }) {
   }
 
   function renderLists(task) {
-    const options = [{ id: INBOX, name: listName(store, INBOX) }, ...store.lists()];
-    const signature = JSON.stringify(options.map((o) => [o.id, o.name]));
+    const outline = [{ list: { id: INBOX, name: listName(store, INBOX) } }, ...store.outline().filter((o) => o.list || o.lists.length)];
+    const signature = JSON.stringify(outline);
     if (listSelect.dataset.options !== signature) {
       listSelect.dataset.options = signature;
-      listSelect.replaceChildren(...options.map((o) => h('option', { value: o.id }, o.name)));
+      const option = (l) => h('option', { value: l.id }, l.name);
+      listSelect.replaceChildren(...outline.map(({ list, group, lists }) => (group ? h('optgroup', { label: group.name }, lists.map(option)) : option(list))));
     }
     setValue(listSelect, task.listId, { force: true });
   }

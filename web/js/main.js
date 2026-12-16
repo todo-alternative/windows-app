@@ -6,6 +6,7 @@ import { viewInfo } from './views.js';
 import { formatLongDate } from './format.js';
 import { loadPrefs } from './prefs.js';
 import { createSidebar } from './sidebar.js';
+import { createGroupUi } from './groups.js';
 import { createTaskList } from './tasklist.js';
 import { createDetail } from './detail.js';
 import { createSuggestions } from './suggestions.js';
@@ -75,7 +76,8 @@ function go(hash, { replace = false } = {}) {
   }
 }
 
-const sidebar = createSidebar({ store, smartEl: $('smart-lists'), userEl: $('user-lists') });
+const groupUi = createGroupUi({ store });
+const sidebar = createSidebar({ store, smartEl: $('smart-lists'), userEl: $('user-lists'), prefs, editGroup: groupUi.edit });
 const taskList = createTaskList({ store, el: $('tasks'), emptyEl: $('empty'), prefs });
 const detail = createDetail({
   store,
@@ -129,6 +131,7 @@ function render() {
   if (searching && previous?.viewId !== 'search' && !task) searchInput.focus();
 
   sidebar.update(state);
+  groupUi.update(view);
   taskList.update(state);
   detail.update(task, state);
   suggestions.update(state);
@@ -201,7 +204,7 @@ $('add-task').addEventListener('submit', (e) => {
 // ---------------------------------------------------------------- keyboard
 
 addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented || $('settings').open) return;
+  if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
   if (e.target.matches?.('input, textarea, select')) e.target.blur();
   else if (state.taskId) go(viewHref(state.home ? null : state.viewId));
   else if (state.suggestions) go(viewHref('myday'));

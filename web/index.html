@@ -36,7 +36,10 @@
         <hr>
         <ul id="user-lists" class="nav-list"></ul>
       </div>
-      <button id="btn-new-list" class="new-list"><span data-icon="plus"></span>New list</button>
+      <div class="sidebar-foot">
+        <button id="btn-new-list" class="new-list"><span data-icon="plus"></span>New list</button>
+        <button id="btn-new-group" class="icon-btn" title="New group" aria-label="New group"><span data-icon="group"></span></button>
+      </div>
     </nav>
 
     <main class="main">
@@ -48,6 +51,9 @@
           <div id="view-subtitle" class="view-subtitle"></div>
         </div>
         <a id="btn-suggestions" class="icon-btn" href="#/v/myday/suggestions" title="Suggestions" aria-label="Suggestions" aria-controls="suggestions" hidden><span data-icon="bulb"></span></a>
+        <label id="list-group-part" class="icon-btn list-group" title="Group" hidden><span data-icon="group"></span>
+          <select id="list-group" aria-label="Group this list is in"></select>
+        </label>
         <button id="btn-delete-list" class="icon-btn" title="Delete list" aria-label="Delete list" hidden><span data-icon="trash"></span></button>
       </header>
       <div class="main-scroll">
@@ -339,20 +345,23 @@
     <details id="ms-how">
       <summary>How to get your data out of To Do</summary>
       <ol>
-        <li>On a computer, open <a href="https://to-do.office.com" target="_blank" rel="noopener">to-do.office.com</a> in Chrome, Edge or Firefox and sign in. Wait until your lists and tasks are showing.</li>
+        <li>On a computer, open <a href="https://to-do.office.com" target="_blank" rel="noopener">to-do.office.com</a> in Chrome, Edge or Firefox and sign in to the account whose tasks you want. Wait until your lists and tasks are showing.</li>
         <li>Open the browser's developer tools (F12, or Ctrl+Shift+I; on a Mac, ⌥⌘I) and choose the Console tab.</li>
         <li>Copy the text below, paste it into the console and press Enter. If the browser asks you to confirm that you want to paste, do as it says and paste again.</li>
         <li>A file called <code>microsoft-todo-export.json</code> is downloaded. Choose it below.</li>
       </ol>
       <textarea id="ms-snippet" rows="5" readonly spellcheck="false" aria-label="Text to paste into the console"></textarea>
       <div class="dialog-actions"><button id="btn-ms-copy">Copy</button></div>
-      <p class="hint">This reads the copy of your tasks that the To Do page keeps in your browser and saves it as a file on your computer. It sends nothing anywhere. The file holds all your tasks, so delete it once you have imported it.</p>
+      <p class="hint">This reads the copy of your tasks that the To Do page keeps in your browser and saves it as a file on your computer. It sends nothing anywhere. The file holds all your tasks, and may hold those of other accounts used for To Do in the same browser, so delete it once you have imported it.</p>
     </details>
     <div class="dialog-actions">
       <button id="btn-ms-choose">Choose export file…</button>
       <input id="ms-file" type="file" accept="application/json,.json" hidden>
     </div>
     <form id="ms-options" class="fields" hidden>
+      <label id="ms-account-part" hidden>This file has tasks from more than one account. To Do can leave behind an old copy of an account used before in the same browser, so check which one you want.
+        <select name="account"></select>
+      </label>
       <p id="ms-summary"></p>
       <label>Completed tasks to bring
         <select name="history">
@@ -412,6 +421,23 @@
     <div class="dialog-actions">
       <button id="btn-scope-copy">Copy as text</button>
       <button id="btn-scope-close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="group-dialog" class="dialog" aria-labelledby="group-title">
+    <h2 id="group-title">New group</h2>
+    <form id="group-form" class="fields" autocomplete="off">
+      <label>Name
+        <input id="group-name" maxlength="200" placeholder="Untitled group">
+      </label>
+      <div class="dialog-actions">
+        <button id="group-save" type="submit">Create</button>
+        <button id="group-cancel" type="button">Cancel</button>
+      </div>
+    </form>
+    <div id="group-delete-part" hidden>
+      <p class="hint">Deleting a group keeps the lists in it.</p>
+      <button id="group-delete">Delete group</button>
     </div>
   </dialog>
 

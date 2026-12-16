@@ -140,7 +140,7 @@ export function createTaskList({ store, el, emptyEl, prefs }) {
 
   // Drag a task: onto a list in the sidebar (see sidebar.js), or up and down
   // to reorder it in views that are in manual order.
-  dragSource(el, TASK_TYPE, (li) => li.matches('li.task:not(.completed)'));
+  dragSource(el, () => TASK_TYPE, (li) => li.matches('li.task:not(.completed)'));
   dropZone(el, {
     over: (type, li, y) => type === TASK_TYPE && isManualOrder(state.viewId) && li.matches('li.task:not(.completed)')
       ? dropSide(y, li) : null,
