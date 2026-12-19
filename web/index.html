@@ -199,10 +199,10 @@
     </div>
 
     <form id="sync-setup" class="fields" autocomplete="off" hidden>
-      <label>Storage address<input name="endpoint" type="url" placeholder="https://s3.us-east-1.amazonaws.com" required></label>
-      <label>Region<input name="region" placeholder="us-east-1"></label>
+      <label>URL<input name="endpoint" type="url" required></label>
+      <label>Region (leave blank if unsure)<input name="region"></label>
       <label>Bucket<input name="bucket" required></label>
-      <label>Folder in the bucket (optional)<input name="prefix" placeholder="todo"></label>
+      <label>Folder in the bucket (optional)<input name="prefix"></label>
       <label>Access key<input name="accessKeyId" required></label>
       <label>Secret key<input name="secretAccessKey" type="password" required></label>
       <label class="check-row"><input name="virtual" type="checkbox"> Put the bucket name in the host name (some Amazon regions need this)</label>
