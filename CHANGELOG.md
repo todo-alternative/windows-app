@@ -4,6 +4,10 @@ What is new in each version of the Windows app, for the people who use it.
 The section for a version becomes the notes of its release, so a version
 needs one here before it is tagged (README, "Releasing").
 
+## 0.5.0
+
+Update sync config text and add links to setup and privacy pages
+
 ## 0.3.1
 
 - Sign the release package
