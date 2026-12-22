@@ -41,6 +41,7 @@
 #include <vector>
 
 #include "com.h"
+#include "identity.h"
 #include "json.h"
 #include "notify.h"
 #include "reminders.h"
@@ -56,8 +57,8 @@ const wchar_t kOrigin[] = L"https://app.todoalternative.com/";
 const wchar_t kStartUrl[] = L"https://app.todoalternative.com/index.html";
 
 const wchar_t kAppName[] = L"Todo Alternative";
-const wchar_t kWindowClass[] = L"TodoAlternativeWindow";
-const wchar_t kInstanceMutex[] = L"Local\\com.todoalternative.app";
+using identity::kInstanceMutex;
+using identity::kWindowClass;
 const wchar_t kRuntimeDownload[] = L"https://go.microsoft.com/fwlink/p/?LinkId=2124703";
 
 constexpr UINT WM_TRAY = WM_APP + 1;       // from the notification area icon
@@ -139,6 +140,7 @@ void refreshReminders() {
 // ---------------------------------------------------------------- window
 
 bool darkMode() {
+  if (identity::kAlwaysLight) return false;
   DWORD light = 1, size = sizeof light;
   RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
                L"AppsUseLightTheme", RRF_RT_REG_DWORD, nullptr, &light, &size);
@@ -209,6 +211,7 @@ void hideWindow() {
 // ---------------------------------------------------------------- notification area
 
 void addTrayIcon() {
+  if (!identity::kTrayIcon) return;
   NOTIFYICONDATAW nid{sizeof nid};
   nid.hWnd = g.hwnd;
   nid.uID = kTrayId;
@@ -785,7 +788,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
   }
   // The WebView keeps its data, the user's tasks included, here. Removing the
   // program does not remove it.
-  g.dataDir = appData + L"\\Todo Alternative";
+  g.dataDir = appData + identity::kDataFolder;
 
   notify::registerApp(g.exe, g.webDir + L"\\icons\\icon-192.png");
   // Calls come in on this thread, through its message loop; handle them from

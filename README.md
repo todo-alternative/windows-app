@@ -7,6 +7,8 @@ store or sync code: the web app's own JavaScript runs in it. Why it is built
 this way is [decision 23](../overview/docs/decisions.md); start with the
 [overview](../overview) for how the system fits together.
 
+![The app's window on Windows 11: the lists, My Day, and the details of a task](screenshots/task.png)
+
 ## What it does
 
 - Shows the web app, served to the WebView from files on disk at
@@ -207,13 +209,32 @@ Trying the program by hand from WSL: the page can be inspected with
 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222` set on
 the Windows side, or with `--devtools`, which allows F12.
 
+## Screenshots
+
+`screenshots/` holds pictures of the app for this README and the web site.
+After a change that alters how the app looks, take them again and commit them.
+From WSL on a Windows 11 machine, signed in and with the screen unlocked:
+
+```sh
+./tools/make-screenshots.sh
+```
+
+It shows the real window, with the demo tasks of
+[store-js](../store-js/demo/README.md), of which `test/demo-backup.json` is a
+copy (`npm run vendor` refreshes it, and `npm test` checks it). The app's
+window opens behind the others for some seconds. An installed copy of the app
+and its tasks are not touched, even if it is running: the program is a build
+with names and a data folder of its own (`src/identity.h`), which are removed
+afterwards. The pictures' size depends on the display's scale, so use one of
+200% or more.
+
 ## The web app's files
 
 `web/` is a committed copy of the web app: the files it deploys (those its
 `.dockerignore` lets into its container). Do not edit it:
 
 ```sh
-npm run vendor    # refresh web/ from ../web-app
+npm run vendor    # refresh web/ from ../web-app, and the demo tasks from ../store-js
 ```
 
 Run that after the web app changes, then build. `npm test` fails if the copy
@@ -252,6 +273,7 @@ not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
 | `src/main.cpp` | The program: the window, the notification area icon, the WebView, and the messages to and from the page |
 | `src/reminders.cpp` | Which reminders to show and when: portable, and tested |
 | `src/notify.cpp` | Windows notifications (WinRT, called from plain C++), the app's registration, and the toast activator |
+| `src/identity.h` | The app's permanent names in Windows, and the screenshots build's |
 | `src/settings.cpp` | What the shell keeps in the registry |
 | `src/json.cpp` | Enough JSON for the page's messages: portable, and tested |
 | `src/com.h`, `src/util.h` | Small helpers: WebView2 callbacks, strings, time |
@@ -259,6 +281,7 @@ not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
 | `res/` | The icon, the manifest (per-monitor DPI, UTF-8, present-day controls) and version information |
 | `installer/` | The installer's NSIS script and picture |
 | `web/` | The copy of the web app. Do not edit; see above |
-| `tools/` | Downloading the SDK and compiler, copying the web app, making the icon, writing the third-party notices |
+| `screenshots/` | Pictures of the app; see above |
+| `tools/` | Downloading the SDK and compiler, copying the web app, making the icon, writing the third-party notices, taking the screenshots |
 | `notices/` | The MinGW-w64 runtime's notices, for `THIRD-PARTY-NOTICES.txt` |
 | `test/` | `npm test` |

@@ -5,6 +5,9 @@
 //   node tools/vendor.mjs           refresh the copy
 //   node tools/vendor.mjs --check   exit 1 if the copy differs from web-app
 //
+// It also refreshes test/demo-backup.json, the tasks in the screenshots, from
+// store-js, if that is next to this repository too.
+//
 // What is copied is what web-app deploys: the files its .dockerignore lets
 // into its container. web-app is expected next to this repository; set
 // WEB_APP_DIR if it is somewhere else. Always change web-app and copy again;
@@ -18,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 export const webApp = resolve(process.env.WEB_APP_DIR || join(root, '..', 'web-app'));
 const target = join(root, 'web');
+export const demo = { source: join(root, '..', 'store-js/demo/demo-backup.json'), copy: join(root, 'test/demo-backup.json') };
 
 // Why a copy might not match what others will get from the source repository:
 // changes there to the copied paths that are not committed, or commits not
@@ -93,5 +97,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const entry of entries) {
     if (existsSync(join(webApp, entry))) await cp(join(webApp, entry), join(target, entry), { recursive: true });
   }
+  if (existsSync(demo.source)) await cp(demo.source, demo.copy);
   console.log(`web/ updated from ${webApp} (${diff.length} file${diff.length === 1 ? '' : 's'} changed)`);
 }
