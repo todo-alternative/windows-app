@@ -21,10 +21,6 @@
 
 namespace notify {
 
-// The app's identity to Windows. Never change it: notifications and their
-// settings are kept under it.
-extern const wchar_t kAppId[];
-
 // Record the app's identity, icon and activator in the registry, for the
 // program at exePath.
 void registerApp(const std::wstring& exePath, const std::wstring& iconPath);

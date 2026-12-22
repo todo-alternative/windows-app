@@ -10,6 +10,7 @@
 #include <wrl/client.h>
 #include <wrl/wrappers/corewrappers.h>
 
+#include "identity.h"
 #include "util.h"
 
 using Microsoft::WRL::ComPtr;
@@ -20,15 +21,11 @@ namespace toast = ABI::Windows::UI::Notifications;
 
 namespace notify {
 
-const wchar_t kAppId[] = L"com.todoalternative.app";
-
 namespace {
 
-// The toast activator's class id. Never change it: it is in the registry of
-// everyone who has run the app.
-// {BB2F3041-C107-4CA4-BA9C-86A2913DF6CC}
-const CLSID kActivatorClsid = {0xbb2f3041, 0xc107, 0x4ca4, {0xba, 0x9c, 0x86, 0xa2, 0x91, 0x3d, 0xf6, 0xcc}};
-const wchar_t kActivatorClsidString[] = L"{BB2F3041-C107-4CA4-BA9C-86A2913DF6CC}";
+using identity::kActivatorClsid;
+using identity::kActivatorClsidString;
+using identity::kAppId;
 
 const wchar_t kGroup[] = L"reminders";
 

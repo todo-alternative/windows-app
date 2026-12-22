@@ -1,12 +1,14 @@
 #include "settings.h"
 
+#include "identity.h"
+
 namespace settings {
 
 namespace {
 
-const wchar_t kKey[] = L"Software\\Todo Alternative";
+using identity::kRunValue;
+constexpr auto& kKey = identity::kSettingsKey;
 const wchar_t kRunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const wchar_t kRunValue[] = L"Todo Alternative";
 
 bool read(const wchar_t* key, const wchar_t* name, DWORD flags, void* data, DWORD size) {
   DWORD got = size;

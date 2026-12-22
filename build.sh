@@ -5,6 +5,8 @@
 #   ./tools/get-deps.sh     # once
 #   ./build.sh              # build/x64/ and build/arm64/
 #   ./build.sh arm64        # only that one
+#   ./build.sh screenshots  # for tools/make-screenshots.sh only: x64, with an
+#                           # identity of its own (src/identity.h)
 #
 # Each of the two folders is then the whole app for that kind of processor:
 # the program, WebView2's loader, the web app's files and
@@ -25,11 +27,14 @@ cat > build/obj/version.h <<EOF
 #define APP_VERSION_NUMBERS $(echo "$VERSION" | tr . ,),0
 EOF
 
-build() { # x64 or arm64, as the WebView2 SDK calls them
+build() {
+  arch=$1  # as the WebView2 SDK calls them
+  defines=
   case $1 in
     x64) target=x86_64-w64-mingw32 ;;
     arm64) target=aarch64-w64-mingw32 ;;
-    *) echo "Unknown processor: $1 (x64 or arm64)" >&2; exit 1 ;;
+    screenshots) target=x86_64-w64-mingw32 arch=x64 defines=-DSCREENSHOTS ;;
+    *) echo "Unknown build: $1 (x64, arm64 or screenshots)" >&2; exit 1 ;;
   esac
   CXX="$TOOLS/$target-clang++"
   obj=build/obj/$1
@@ -40,7 +45,7 @@ build() { # x64 or arm64, as the WebView2 SDK calls them
 
   pids=
   for f in src/*.cpp; do
-    "$CXX" -std=c++20 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unknown-pragmas -municode -DUNICODE -D_UNICODE -DWIN32_LEAN_AND_MEAN -DNOMINMAX -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -DNTDDI_VERSION=0x0A000006 \
+    "$CXX" -std=c++20 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unknown-pragmas -municode -DUNICODE -D_UNICODE -DWIN32_LEAN_AND_MEAN -DNOMINMAX -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -DNTDDI_VERSION=0x0A000006 $defines \
       -I "$SDK/include" -I src/compat -c "$f" -o "$obj/$(basename "$f" .cpp).o" &
     pids="$pids $!"
   done
@@ -51,10 +56,10 @@ build() { # x64 or arm64, as the WebView2 SDK calls them
   # redistributed). Its static form is built for Microsoft's compiler and does
   # not link here.
   "$CXX" -municode -mwindows -static -s -o "$out/TodoAlternative.exe" "$obj"/*.o \
-    "$SDK/$1/WebView2Loader.dll.lib" \
+    "$SDK/$arch/WebView2Loader.dll.lib" \
     -lole32 -loleaut32 -luuid -lshell32 -lshlwapi -luser32 -lgdi32 -ldwmapi -lcomctl32 -ladvapi32 -lruntimeobject -lversion
 
-  cp "$SDK/$1/WebView2Loader.dll" "$out/"
+  cp "$SDK/$arch/WebView2Loader.dll" "$out/"
   rm -rf "$out/web"
   cp -r web "$out/web"
   ./tools/notices.sh "$out/THIRD-PARTY-NOTICES.txt"

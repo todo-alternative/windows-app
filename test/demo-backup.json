@@ -1,0 +1,2042 @@
+{
+  "format": "todo-alternative-export",
+  "version": 1,
+  "exportedAt": "2026-10-14T10:00:00.000Z",
+  "records": [
+    {
+      "id": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+      "type": "list",
+      "f": {
+        "name": "Groceries",
+        "groupId": null,
+        "order": "V",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "8bc91897-63c8-40c2-b869-4c6e1d42a971",
+      "type": "group",
+      "f": {
+        "name": "Household",
+        "order": "W",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "856371e5-3a04-4572-ac5e-61efdf491666",
+      "type": "list",
+      "f": {
+        "name": "Home",
+        "groupId": "8bc91897-63c8-40c2-b869-4c6e1d42a971",
+        "order": "V",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "39d29966-add7-4ed1-804a-e29b8c15d3e4",
+      "type": "list",
+      "f": {
+        "name": "Garden",
+        "groupId": "8bc91897-63c8-40c2-b869-4c6e1d42a971",
+        "order": "W",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e5cd0a85-0290-4aad-9c31-cc5bcc1ebc62",
+      "type": "group",
+      "f": {
+        "name": "Office",
+        "order": "X",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+      "type": "list",
+      "f": {
+        "name": "Work",
+        "groupId": "e5cd0a85-0290-4aad-9c31-cc5bcc1ebc62",
+        "order": "V",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "2d622ea3-d0d9-4773-af82-c0cd19470273",
+      "type": "list",
+      "f": {
+        "name": "Team",
+        "groupId": "e5cd0a85-0290-4aad-9c31-cc5bcc1ebc62",
+        "order": "W",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "5d7e8f03-ffea-45fa-8746-814f0b4fc5cc",
+      "type": "list",
+      "f": {
+        "name": "Lisbon trip",
+        "groupId": null,
+        "order": "Y",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "d101e97b-17ea-4f41-9929-d69216997c1b",
+      "type": "list",
+      "f": {
+        "name": "Books to read",
+        "groupId": null,
+        "order": "Z",
+        "createdAt": 1784203200000,
+        "deleted": false
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "dc9ed46e-6644-4b69-a2b4-533b3f11dffb",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Back up the family photos",
+        "note": "",
+        "important": false,
+        "completedAt": 1791578700000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1790683200000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ba310d87-845c-4126-80fd-4e4e994c4cc9",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Pay the electricity bill",
+        "note": "",
+        "important": false,
+        "completedAt": 1791918600000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791288060000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e404fa84-262f-4ab6-9d70-1593eb160ed4",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Return the library books",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": "2026-10-13",
+        "myDayOrder": "V",
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "T",
+        "createdAt": 1791633720000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "15aefed5-edf6-40ce-9412-b2c9fb48b42a",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Find a birthday present for Sam",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-23",
+        "reminder": 1792605600000,
+        "repeat": null,
+        "order": "S",
+        "createdAt": 1791806580000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "afb26e12-837c-4e28-b5e7-b5b54d038b71",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Take vitamins",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-14",
+        "reminder": null,
+        "repeat": {
+          "every": "day",
+          "interval": 1
+        },
+        "order": "R",
+        "createdAt": 1789387440000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "030b786a-c3dc-4146-8a82-8b7552fdeee4",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Renew passport",
+        "note": "The old one has to be sent in with the form.\nPhotos: 35 × 45 mm.",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-11-04",
+        "reminder": null,
+        "repeat": null,
+        "order": "Q",
+        "createdAt": 1790251500000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c251e2db-6bdb-45f3-ab93-44e6b461e436",
+      "type": "step",
+      "f": {
+        "taskId": "030b786a-c3dc-4146-8a82-8b7552fdeee4",
+        "title": "Get photos taken",
+        "completed": true,
+        "order": "V",
+        "createdAt": 1790251500000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "9021f2a8-82ca-4910-aeb1-6871881b3d0d",
+      "type": "step",
+      "f": {
+        "taskId": "030b786a-c3dc-4146-8a82-8b7552fdeee4",
+        "title": "Fill in the form",
+        "completed": false,
+        "order": "W",
+        "createdAt": 1790251500000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "b826efbf-8164-43a1-906f-2101a93d4cb9",
+      "type": "step",
+      "f": {
+        "taskId": "030b786a-c3dc-4146-8a82-8b7552fdeee4",
+        "title": "Post it",
+        "completed": false,
+        "order": "X",
+        "createdAt": 1790251500000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "3f5294dd-0cdf-4f81-b7e3-a34bda8f753e",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Call the dentist",
+        "note": "",
+        "important": true,
+        "completedAt": null,
+        "myDay": "2026-10-14",
+        "myDayOrder": "R",
+        "dueDate": null,
+        "reminder": 1791991800000,
+        "repeat": null,
+        "order": "P",
+        "createdAt": 1791720360000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "6591df8d-60ac-4279-9e73-dd0a46651eef",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Eggs",
+        "note": "",
+        "important": false,
+        "completedAt": 1791967200000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1791806400000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "bf9a3b22-4bf1-43aa-84e4-54ea47c8fec5",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Bread",
+        "note": "",
+        "important": false,
+        "completedAt": 1791967200000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791806460000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e494504c-117e-4efb-b30f-b8a78b42d014",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Crème fraîche",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "T",
+        "createdAt": 1791892920000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "18cc844c-94d4-4a90-aa78-21d30769acbc",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Tomatoes",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "S",
+        "createdAt": 1791892980000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "8acbfafd-a2b0-48f5-a2e2-9fc4fc6446d7",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Lemons",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "R",
+        "createdAt": 1791893040000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "7cd70a49-ef20-4810-a64d-9f31277c8ba9",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Coffee beans",
+        "note": "",
+        "important": true,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "Q",
+        "createdAt": 1791893100000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "7187b3b3-2487-4cb3-8727-106c83806aeb",
+      "type": "task",
+      "f": {
+        "listId": "5ef80418-824d-4e22-9e4b-5a8fa4d064bd",
+        "title": "Olive oil",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "P",
+        "createdAt": 1791893160000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "1995c54d-145c-4b9b-8c88-b6449ff11fa2",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Renew the home insurance",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-11-29",
+        "reminder": null,
+        "repeat": {
+          "every": "year",
+          "interval": 1,
+          "monthDay": 29
+        },
+        "order": "V",
+        "createdAt": 1786795200000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "59be2088-4850-4a84-931b-1c8f06a8a8fa",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Test the smoke alarms",
+        "note": "",
+        "important": false,
+        "completedAt": 1791968700000,
+        "myDay": "2026-10-14",
+        "myDayOrder": "V",
+        "dueDate": "2026-10-14",
+        "reminder": null,
+        "repeat": {
+          "every": "month",
+          "interval": 1,
+          "monthDay": 14
+        },
+        "order": "U",
+        "createdAt": 1788955260000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "44ae1876-b5c6-49d6-b652-710a589921c9",
+      "type": "step",
+      "f": {
+        "taskId": "59be2088-4850-4a84-931b-1c8f06a8a8fa",
+        "title": "Hall",
+        "completed": true,
+        "order": "V",
+        "createdAt": 1788955260000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "3075e19c-8ea3-4a4b-ba0b-cb22972cd240",
+      "type": "step",
+      "f": {
+        "taskId": "59be2088-4850-4a84-931b-1c8f06a8a8fa",
+        "title": "Landing",
+        "completed": true,
+        "order": "W",
+        "createdAt": 1788955260000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "22f3fdee-6b4d-46d7-a5e5-c38994f8dbb3",
+      "type": "step",
+      "f": {
+        "taskId": "59be2088-4850-4a84-931b-1c8f06a8a8fa",
+        "title": "Kitchen",
+        "completed": true,
+        "order": "X",
+        "createdAt": 1788955260000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "55e636ef-0d4e-4259-b7d9-acaee07422f2",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Change the water filter",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-31",
+        "reminder": null,
+        "repeat": {
+          "every": "month",
+          "interval": 3,
+          "monthDay": 31
+        },
+        "order": "T",
+        "createdAt": 1785931320000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "88543328-ea52-4d76-8b09-b64bfec16dba",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Put the bins out",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-15",
+        "reminder": 1792094400000,
+        "repeat": {
+          "every": "week",
+          "interval": 1,
+          "weekdays": [
+            4
+          ]
+        },
+        "order": "S",
+        "createdAt": 1788523380000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ff0db355-176b-4034-b0d5-b3b9bab610e6",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Book the chimney sweep",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-15",
+        "reminder": null,
+        "repeat": null,
+        "order": "R",
+        "createdAt": 1791201840000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "1599ccda-1906-4085-b0f3-71fcc0dfe904",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Fix the garden gate",
+        "note": "The lower hinge. Screws are in the shed.",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-12",
+        "reminder": null,
+        "repeat": null,
+        "order": "Q",
+        "createdAt": 1790942700000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ff71f41f-6960-464b-973e-a9fec5412662",
+      "type": "task",
+      "f": {
+        "listId": "39d29966-add7-4ed1-804a-e29b8c15d3e4",
+        "title": "Order seed catalogue",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1790769600000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c3dc9499-d0df-44e4-b315-424b593e6465",
+      "type": "task",
+      "f": {
+        "listId": "39d29966-add7-4ed1-804a-e29b8c15d3e4",
+        "title": "Rake the leaves",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": "2026-10-14",
+        "myDayOrder": "U",
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791633660000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "2e5f4795-5fee-42ae-bedd-d9c713fea981",
+      "type": "task",
+      "f": {
+        "listId": "39d29966-add7-4ed1-804a-e29b8c15d3e4",
+        "title": "Plant the tulip bulbs",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "T",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "235444ad-20e4-4304-8d9d-179351d3a2d1",
+      "type": "step",
+      "f": {
+        "taskId": "2e5f4795-5fee-42ae-bedd-d9c713fea981",
+        "title": "Buy bulbs",
+        "completed": true,
+        "order": "V",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "be6b32aa-969d-4b65-8986-be9b66d30b83",
+      "type": "step",
+      "f": {
+        "taskId": "2e5f4795-5fee-42ae-bedd-d9c713fea981",
+        "title": "Clear the front bed",
+        "completed": false,
+        "order": "W",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "9c68be31-7411-473b-8c30-ab8345adb0cd",
+      "type": "step",
+      "f": {
+        "taskId": "2e5f4795-5fee-42ae-bedd-d9c713fea981",
+        "title": "Plant them 15 cm deep",
+        "completed": false,
+        "order": "X",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "8991f9b7-f95f-462f-99cc-dcbfe1ce50fe",
+      "type": "task",
+      "f": {
+        "listId": "39d29966-add7-4ed1-804a-e29b8c15d3e4",
+        "title": "Water the greenhouse",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": "2026-10-14",
+        "myDayOrder": "T",
+        "dueDate": "2026-10-14",
+        "reminder": null,
+        "repeat": {
+          "every": "day",
+          "interval": 2
+        },
+        "order": "S",
+        "createdAt": 1789819380000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e35e1775-93c3-4e5b-9d73-ff4e459e2cd8",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Submit expenses",
+        "note": "",
+        "important": false,
+        "completedAt": 1791822000000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1791201600000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "185a66f6-a069-4174-8ce7-b2b2a016f573",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Prepare slides for the customer visit, with the new pricing and the timeline we agreed in September",
+        "note": "",
+        "important": true,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-20",
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791720060000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c833b2a3-e6bc-45ae-b738-4ab21b181e74",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Review the budget",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-19",
+        "reminder": null,
+        "repeat": {
+          "every": "month",
+          "interval": 1,
+          "monthDay": 19
+        },
+        "order": "T",
+        "createdAt": 1791028920000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c87345b6-9605-458e-b93b-cace14995328",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Send the weekly update",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-16",
+        "reminder": null,
+        "repeat": {
+          "every": "week",
+          "interval": 1,
+          "weekdays": [
+            5
+          ]
+        },
+        "order": "S",
+        "createdAt": 1787659380000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e7f61042-31a9-4af9-b6c0-1034e94bda1b",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Reply to Priya about the offsite",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": "2026-10-14",
+        "myDayOrder": "S",
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "R",
+        "createdAt": 1791893040000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "47589cf6-6885-4dfd-ba5c-1eaabc150e62",
+      "type": "task",
+      "f": {
+        "listId": "befbbc66-c0bf-46b7-a973-9df8be967f78",
+        "title": "Write the quarterly report",
+        "note": "Figures are in the shared folder.\nKeep it to two pages this time.",
+        "important": true,
+        "completedAt": null,
+        "myDay": "2026-10-14",
+        "myDayOrder": "Q",
+        "dueDate": "2026-10-14",
+        "reminder": 1791986400000,
+        "repeat": null,
+        "order": "Q",
+        "createdAt": 1791461100000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "bc59ee4b-b9b7-4026-8fd5-84cea80bb35f",
+      "type": "step",
+      "f": {
+        "taskId": "47589cf6-6885-4dfd-ba5c-1eaabc150e62",
+        "title": "Collect the figures",
+        "completed": true,
+        "order": "V",
+        "createdAt": 1791461100000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "fb5dd5cb-ebb8-4167-b704-e5da403dfa08",
+      "type": "step",
+      "f": {
+        "taskId": "47589cf6-6885-4dfd-ba5c-1eaabc150e62",
+        "title": "Draft the summary",
+        "completed": true,
+        "order": "W",
+        "createdAt": 1791461100000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "a264a9c2-95e2-4ab2-a1b3-d4f4bacac1dc",
+      "type": "step",
+      "f": {
+        "taskId": "47589cf6-6885-4dfd-ba5c-1eaabc150e62",
+        "title": "Update the charts",
+        "completed": false,
+        "order": "X",
+        "createdAt": 1791461100000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "f0b6619a-4af0-4a3b-b221-468216c45196",
+      "type": "step",
+      "f": {
+        "taskId": "47589cf6-6885-4dfd-ba5c-1eaabc150e62",
+        "title": "Send for review",
+        "completed": false,
+        "order": "Y",
+        "createdAt": 1791461100000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "9d477f02-7f36-440a-bb0e-9ea73df001ea",
+      "type": "task",
+      "f": {
+        "listId": "2d622ea3-d0d9-4773-af82-c0cd19470273",
+        "title": "One-to-one with Alex",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-22",
+        "reminder": null,
+        "repeat": {
+          "every": "week",
+          "interval": 2
+        },
+        "order": "V",
+        "createdAt": 1790164800000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c0870e75-aa7e-40a4-b91a-f15c6109e3d1",
+      "type": "task",
+      "f": {
+        "listId": "2d622ea3-d0d9-4773-af82-c0cd19470273",
+        "title": "Plan the team lunch",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791374460000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e35b660a-3a52-44dc-ba28-8ac17a51f76f",
+      "type": "task",
+      "f": {
+        "listId": "2d622ea3-d0d9-4773-af82-c0cd19470273",
+        "title": "Check the support inbox",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-14",
+        "reminder": null,
+        "repeat": {
+          "every": "week",
+          "interval": 1,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "order": "T",
+        "createdAt": 1789560120000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ee2df29c-d38e-4839-a6f1-ff119831d694",
+      "type": "task",
+      "f": {
+        "listId": "5d7e8f03-ffea-45fa-8746-814f0b4fc5cc",
+        "title": "Agree on dates",
+        "note": "",
+        "important": false,
+        "completedAt": 1791580500000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1790942400000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ceba53df-6913-481c-8aa6-e8dca1b3429a",
+      "type": "task",
+      "f": {
+        "listId": "5d7e8f03-ffea-45fa-8746-814f0b4fc5cc",
+        "title": "Check the travel insurance",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1791547260000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "9763cfe7-b73e-4ccb-b055-98a37ad3accd",
+      "type": "task",
+      "f": {
+        "listId": "5d7e8f03-ffea-45fa-8746-814f0b4fc5cc",
+        "title": "Choose a hotel",
+        "note": "Near Alfama, with a quiet room.",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-18",
+        "reminder": null,
+        "repeat": null,
+        "order": "T",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "1c91bb3c-0183-40f5-a7a2-a9eedc7d17a1",
+      "type": "step",
+      "f": {
+        "taskId": "9763cfe7-b73e-4ccb-b055-98a37ad3accd",
+        "title": "Ask Maria where they stayed",
+        "completed": true,
+        "order": "V",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "7118c4ca-5f2b-46c4-a839-88ffe6c2ec7b",
+      "type": "step",
+      "f": {
+        "taskId": "9763cfe7-b73e-4ccb-b055-98a37ad3accd",
+        "title": "Compare three",
+        "completed": false,
+        "order": "W",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "1ac7b345-c17c-4beb-8d86-9248d5e294e7",
+      "type": "step",
+      "f": {
+        "taskId": "9763cfe7-b73e-4ccb-b055-98a37ad3accd",
+        "title": "Book",
+        "completed": false,
+        "order": "X",
+        "createdAt": 1791547320000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "e5dd3b35-24f0-4cd2-9efc-5dc60e0c242b",
+      "type": "task",
+      "f": {
+        "listId": "5d7e8f03-ffea-45fa-8746-814f0b4fc5cc",
+        "title": "Book the flights",
+        "note": "",
+        "important": true,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-10-16",
+        "reminder": null,
+        "repeat": null,
+        "order": "S",
+        "createdAt": 1791547380000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "3ce8cce6-8744-43b7-ae43-b52570f86f5c",
+      "type": "task",
+      "f": {
+        "listId": "d101e97b-17ea-4f41-9929-d69216997c1b",
+        "title": "A Room of One’s Own",
+        "note": "",
+        "important": false,
+        "completedAt": 1791239400000,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "V",
+        "createdAt": 1790424000000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "b6510fe5-5ccf-4b8b-af46-53032e9d4ac0",
+      "type": "task",
+      "f": {
+        "listId": "d101e97b-17ea-4f41-9929-d69216997c1b",
+        "title": "The Left Hand of Darkness",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "U",
+        "createdAt": 1789128060000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "ad42381d-9fb7-4896-93e3-a51780fbebac",
+      "type": "task",
+      "f": {
+        "listId": "d101e97b-17ea-4f41-9929-d69216997c1b",
+        "title": "Middlemarch",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "T",
+        "createdAt": 1788091320000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "0c12609c-d154-e047-7d0b-439326804c32",
+      "type": "task",
+      "f": {
+        "listId": "856371e5-3a04-4572-ac5e-61efdf491666",
+        "title": "Test the smoke alarms",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": "2026-11-14",
+        "reminder": null,
+        "repeat": {
+          "every": "month",
+          "interval": 1,
+          "monthDay": 14
+        },
+        "order": "U",
+        "createdAt": 1791968700000,
+        "deleted": false
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c82dc336-041c-8fcb-23ab-09ed9ce07a4f",
+      "type": "step",
+      "f": {
+        "taskId": "0c12609c-d154-e047-7d0b-439326804c32",
+        "title": "Hall",
+        "completed": false,
+        "order": "V",
+        "createdAt": 1791968700000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "3e27dc70-cb5b-c7a3-76f6-fccdbb235348",
+      "type": "step",
+      "f": {
+        "taskId": "0c12609c-d154-e047-7d0b-439326804c32",
+        "title": "Landing",
+        "completed": false,
+        "order": "W",
+        "createdAt": 1791968700000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "1b8a6d6d-8164-05b8-829e-6dd6886a22b2",
+      "type": "step",
+      "f": {
+        "taskId": "0c12609c-d154-e047-7d0b-439326804c32",
+        "title": "Kitchen",
+        "completed": false,
+        "order": "X",
+        "createdAt": 1791968700000,
+        "deleted": false
+      },
+      "s": {
+        "taskId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "completed": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "c3016d67-a1d0-4c0f-97c1-fbb521f48b77",
+      "type": "list",
+      "f": {
+        "name": "Old list",
+        "groupId": null,
+        "order": "a",
+        "createdAt": 1790251200000,
+        "deleted": true
+      },
+      "s": {
+        "name": "0mv7xv0g0-000-demodata",
+        "groupId": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    },
+    {
+      "id": "cf160d3f-2900-4ee3-87e3-a64f428e0d98",
+      "type": "task",
+      "f": {
+        "listId": "inbox",
+        "title": "Something deleted",
+        "note": "",
+        "important": false,
+        "completedAt": null,
+        "myDay": null,
+        "myDayOrder": null,
+        "dueDate": null,
+        "reminder": null,
+        "repeat": null,
+        "order": "O",
+        "createdAt": 1791115200000,
+        "deleted": true
+      },
+      "s": {
+        "listId": "0mv7xv0g0-000-demodata",
+        "title": "0mv7xv0g0-000-demodata",
+        "note": "0mv7xv0g0-000-demodata",
+        "important": "0mv7xv0g0-000-demodata",
+        "completedAt": "0mv7xv0g0-000-demodata",
+        "myDay": "0mv7xv0g0-000-demodata",
+        "myDayOrder": "0mv7xv0g0-000-demodata",
+        "dueDate": "0mv7xv0g0-000-demodata",
+        "reminder": "0mv7xv0g0-000-demodata",
+        "repeat": "0mv7xv0g0-000-demodata",
+        "order": "0mv7xv0g0-000-demodata",
+        "createdAt": "0mv7xv0g0-000-demodata",
+        "deleted": "0mv7xv0g0-000-demodata"
+      }
+    }
+  ]
+}
