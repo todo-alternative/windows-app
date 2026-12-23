@@ -68,8 +68,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      # A token that can read web-app, which is private, so the default token
-      # cannot. Without it the check is left out (README, "In CI").
+      # A token that can read web-app. The default token can only while web-app
+      # is public. Without it the check is left out (README, "In CI").
       SIBLINGS_TOKEN: ${{ secrets.SIBLINGS_TOKEN }}
     steps:
       # Side by side, as tools/vendor.mjs expects to find them.

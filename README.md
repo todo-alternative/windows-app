@@ -37,8 +37,8 @@ this way is [decision 23](../overview/docs/decisions.md); start with the
   light or dark setting, links opening in the user's browser, and none of a
   browser's own keys (F5, Ctrl+P) or menu items (Back, Print, Inspect).
 
-Not yet: a public release, or the shell keeping the sync keys in
-Windows' own key storage (decision 23 lists these).
+Not yet: the shell keeping the sync keys in Windows' own key storage
+(decision 23).
 
 ## Building
 
@@ -116,12 +116,12 @@ other builds are not signed.
 |---|---|
 | Test and build | `npm test` (without web-app, so the check that `web/` matches it is skipped), then the build, for x64 and ARM64, and the installer. |
 | Installer on Windows | On an x64 machine (Windows Server) and an ARM64 one (Windows 11), runs `test/installer.ps1` with the installer just built: installs, checks that the program is the one for the processor, starts the app and waits for its page, upgrades and uninstalls it while it runs, installs again, and checks that a task added on the way is still there. |
-| web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. `web-app` is private, so this needs a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read the contents of `web-app`. Without it the job still passes, with a warning that the check was left out. |
+| web/ matches the web app | Checks out `web-app` beside this repository and runs `node tools/vendor.mjs --check`, which fails if `web/` differs from it. It checks `web-app` out with a secret, `SIBLINGS_TOKEN`: a fine-grained token that can read its contents, so that this works whether or not `web-app` is public. Without it the job still passes, with a warning that the check was left out. |
 
 ### Releasing
 
 Releases are published in [releases](https://github.com/todo-alternative/releases),
-a repository with nothing but downloads, as this one is private.
+a repository with nothing but the apps' downloads.
 
 1. Set the version in `package.json`, and write what is new under a heading
    for it in `CHANGELOG.md`. That becomes the release's notes, so write it for
@@ -285,3 +285,16 @@ not `.local`, which delays navigation. WebView2 does no DNS lookup for it.
 | `tools/` | Downloading the SDK and compiler, copying the web app, making the icon, writing the third-party notices, taking the screenshots |
 | `notices/` | The MinGW-w64 runtime's notices, for `THIRD-PARTY-NOTICES.txt` |
 | `test/` | `npm test` |
+
+## License
+
+Copyright (c) 2026 Bozeman Pass, Inc. The source is available to read, review
+and test, and to host for yourself or within your own organization, but it is
+not open source: it may not be offered to others as a service, redistributed,
+or used to make another product. Using the app we publish is allowed for any
+purpose. The terms are in [LICENSE.txt](LICENSE.txt), the same one as the
+[web app](../web-app)'s: change them together (a test fails if they differ).
+The app is installed with a copy, in its `web` folder. What it contains from
+others is under the licenses in its `THIRD-PARTY-NOTICES.txt`, and so is
+`notices/`. The reasons are in decisions 33 and 36 in
+[the overview](../overview/docs/decisions.md).
