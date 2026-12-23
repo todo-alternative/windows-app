@@ -18,6 +18,11 @@ test('the demo tasks match those of store-js', (t) => {
   assert.ok(readFileSync(demo.source).equals(readFileSync(demo.copy)), 'run: npm run vendor');
 });
 
+// Also in CI, where web-app is not checked out: web/ has its license.
+test('the license is the web app\'s', () => {
+  assert.equal(readFileSync(`${root}LICENSE.txt`, 'utf8'), readFileSync(`${root}web/LICENSE.txt`, 'utf8'));
+});
+
 test('web/ has the files the shell relies on', () => {
   // The page itself, the module through which it talks to the shell, and the
   // icon the shell gives Windows for its notifications.
