@@ -115,7 +115,7 @@ export async function createSyncUi({ store }) {
     // away. A setup code from another device has the new one.
     $('btn-sync-rejoin').hidden = !(state === 'error' && refused(error));
     setText($('sync-old-key'), info?.oldCredentialsWork
-      ? 'The old storage key still works. When your other devices have synced, delete it at your storage provider: until then a removed device can still reach the bucket.'
+      ? 'The old storage key still works. Check Devices for confirmations, then revoke the old key at your storage provider. If a device was stolen, you can revoke it now. Devices still waiting may need a new setup code.'
       : '');
     setText($('sync-out-why'), isOut() ? describeError(error) : '');
     if (!panels.on.hidden && isOut()) show('out');
@@ -316,15 +316,23 @@ export async function createSyncUi({ store }) {
   const deviceLine = (d, all) => {
     const notes = [];
     if (d.self) notes.push('this device');
+    if (d.rotation) notes.push({
+      storage: 'Synced with the new storage key',
+      vault: 'New vault key confirmed',
+      pending: 'Waiting for confirmation',
+    }[d.rotation]);
     if (d.addedAt) notes.push(`added ${formatAgo(d.addedAt, Date.now())}`);
     const by = all.find((o) => o.id === d.via[0]);
     if (by) notes.push(`by ${by.self ? 'this device' : nameOf(by)}`);
     return [h('span', {}, nameOf(d)), notes.length ? h('span', { class: 'hint' }, ` (${notes.join(', ')})`) : null];
   };
 
-  $('btn-sync-devices').addEventListener('click', async () => {
+  async function showDevices() {
     show('devices');
     const list = $('sync-device-list');
+    const refresh = $('btn-devices-refresh');
+    refresh.disabled = true;
+    setText(panels.devices.querySelector('.error'), '');
     list.replaceChildren(h('li', { class: 'hint' }, 'Looking…'));
     try {
       const devices = inOrder(await lock(() => device.devices()));
@@ -332,8 +340,13 @@ export async function createSyncUi({ store }) {
     } catch (err) {
       list.replaceChildren();
       setText(panels.devices.querySelector('.error'), describeError(err));
+    } finally {
+      refresh.disabled = false;
     }
-  });
+  }
+  for (const id of ['btn-sync-devices', 'btn-key-devices', 'btn-devices-refresh']) {
+    $(id).addEventListener('click', showDevices);
+  }
 
   // Ask for the recovery kit, check it is the one for this storage, and go on.
   function ask(why, then) {
