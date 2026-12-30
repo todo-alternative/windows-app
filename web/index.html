@@ -286,6 +286,7 @@
       <ul id="sync-device-list" class="device-list"></ul>
       <p class="error" role="alert"></p>
       <div class="dialog-actions">
+        <button id="btn-devices-refresh">Refresh</button>
         <button id="btn-devices-remove">Remove a device…</button>
         <button type="button" data-back>Back</button>
       </div>
@@ -333,9 +334,10 @@
     </form>
 
     <div id="sync-key-done" hidden>
-      <p role="status">This device now uses the new key, and your other devices will pick it up when they next sync. When they have, delete the old key at your storage provider.</p>
+      <p role="status">The new key has been shared. Check Devices after syncing. Revoke the old key at your storage provider. If a device was stolen, you can do this now. Devices still waiting may need a new setup code.</p>
       <p>Your saved recovery kit still holds the old key. Get an updated one to save in its place:</p>
       <div class="dialog-actions">
+        <button id="btn-key-devices">Devices…</button>
         <button id="btn-kit-update">Update my recovery kit…</button>
         <button type="button" data-back>Later</button>
       </div>
